@@ -8,7 +8,7 @@ dotenv.config();
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = 4010;
 
   // Set payload body limits to receive base64 scanned receipt pictures
   app.use(express.json({ limit: "25mb" }));
