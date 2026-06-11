@@ -1,0 +1,6 @@
+{
+  "name": "Marche du Fermier",
+  "description": "Premium modern fruit and vegetable market of Rouyn-Noranda with integrated customer, employee, and administrator portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
