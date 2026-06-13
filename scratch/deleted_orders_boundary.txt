@@ -1,0 +1,44 @@
+Found at diff line 867
+852: -                    type="button"
+853: -                    onClick={() => setSusieActiveTab('controls')}
+854: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+855: -                      susieActiveTab === 'controls'
+856: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+857: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+858: -                    }`}
+859: -                  >
+860: -                    <Settings className="w-3.5 h-3.5" />
+861: -                    <span>{language === 'fr' ? 'Contrôles' : 'Controls'}</span>
+862: -                  </button>
+863: -                  <button
+864: -                    type="button"
+865: -                    onClick={() => setSusieActiveTab('orders')}
+866: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+867: -                      susieActiveTab === 'orders'
+868: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+869: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+870: -                    }`}
+871: -                  >
+========================================
+Found at diff line 1315
+1300: +                                    type="button"
+1301: +                                    onClick={() => {
+1302: +                                      const updated = slideshowImages.filter(img => img.id !== slide.id);
+1303: +                                      setSlideshowImages(updated);
+1304: +                                      localStorage.setItem('marche_slideshow_images', JSON.stringify(updated));
+1305: +                                    }}
+1306: +                                    className="text-rose-600 hover:text-rose-800 cursor-pointer"
+1307: +                                  >
+1308: +                                    ✕
+1309: +                                  </button>
+1310: +                                </div>
+1311: +                              </div>
+1312: +                            ))}
+1313: +                          </div>
+1314: 
+1315: -              {susieActiveTab === 'orders' && (
+1316: -              /* 1. Client Orders Board (Fulfillment log) */
+1317: -              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+1318: -                <div>
+1319: -                  <h4 className="font-display font-extrabold text-xl text-stone-900 flex items-center gap-2">
+========================================

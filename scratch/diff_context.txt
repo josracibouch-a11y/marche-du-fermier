@@ -1,0 +1,660 @@
+Line 102: -  const [susieActiveTab, setSusieActiveTab] = useState<'controls' | 'orders' | 'inventory' | 'clients' | 'staff' | 'downloads' | 'pricing'>('controls');
+--- CONTEXT ---
+Diff Line 87: 
+Diff Line 88: -  // High-level navigation: 'none' (selection), 'client', 'employee', 'admin'
+Diff Line 89: +  // High-level navigation: 'none', 'client', 'employee', 'admin'
+Diff Line 90: const [activePortal, setActivePortal] = useState<'none' | 'client' | 'employee' | 'admin'>('none');
+Diff Line 91: 
+Diff Line 92: +  // High-level View Mode: 'portal' or 'atlas'
+Diff Line 93: +  const [adminViewMode, setAdminViewMode] = useState<'portal' | 'atlas'>('portal');
+Diff Line 94: +
+Diff Line 95: // LOGIN STUFF
+Diff Line 96: const [adminPassword, setAdminPassword] = useState('');
+Diff Line 97: const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+Diff Line 98: const [adminPriceInput, setAdminPriceInput] = useState<Record<string, string>>({});
+Diff Line 99: const [adminStockInput, setAdminStockInput] = useState<Record<string, string>>({});
+Diff Line 100: 
+Diff Line 101: -  // Susie Active Tab State
+Diff Line 102: -  const [susieActiveTab, setSusieActiveTab] = useState<'controls' | 'orders' | 'inventory' | 'clients' | 'staff' | 'downloads' | 'pricing'>('controls');
+Diff Line 103: +  // Susie Active Tab State (added 'emails')
+Diff Line 104: +  const [susieActiveTab, setSusieActiveTab] = useState<'controls' | 'orders' | 'inventory' | 'clients' | 'staff' | 'downloads' | 'pricing' | 'emails'>('controls');
+Diff Line 105: +
+Diff Line 106: +  // Redesigned Controls Dashboard States
+Diff Line 107: +  const [operationHours, setOperationHours] = useState<{ day: string; open: string; close: string; closed: boolean; }[]>(() => {
+Diff Line 108: +    if (typeof window !== 'undefined') {
+Diff Line 109: +      const stored = localStorage.getItem('marche_operation_hours');
+Diff Line 110: +      if (stored) return JSON.parse(stored);
+Diff Line 111: +    }
+Diff Line 112: +    return [
+Diff Line 113: +      { day: 'Lundi / Monday', open: '08:00', close: '18:30', closed: true },
+Diff Line 114: +      { day: 'Mardi / Tuesday', open: '08:00', close: '18:30', closed: false },
+Diff Line 115: +      { day: 'Mercredi / Wednesday', open: '08:00', close: '18:30', closed: false },
+Diff Line 116: +      { day: 'Jeudi / Thursday', open: '08:00', close: '18:30', closed: false },
+========================================
+Line 104: +  const [susieActiveTab, setSusieActiveTab] = useState<'controls' | 'orders' | 'inventory' | 'clients' | 'staff' | 'downloads' | 'pricing' | 'emails'>('controls');
+--- CONTEXT ---
+Diff Line 89: +  // High-level navigation: 'none', 'client', 'employee', 'admin'
+Diff Line 90: const [activePortal, setActivePortal] = useState<'none' | 'client' | 'employee' | 'admin'>('none');
+Diff Line 91: 
+Diff Line 92: +  // High-level View Mode: 'portal' or 'atlas'
+Diff Line 93: +  const [adminViewMode, setAdminViewMode] = useState<'portal' | 'atlas'>('portal');
+Diff Line 94: +
+Diff Line 95: // LOGIN STUFF
+Diff Line 96: const [adminPassword, setAdminPassword] = useState('');
+Diff Line 97: const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+Diff Line 98: const [adminPriceInput, setAdminPriceInput] = useState<Record<string, string>>({});
+Diff Line 99: const [adminStockInput, setAdminStockInput] = useState<Record<string, string>>({});
+Diff Line 100: 
+Diff Line 101: -  // Susie Active Tab State
+Diff Line 102: -  const [susieActiveTab, setSusieActiveTab] = useState<'controls' | 'orders' | 'inventory' | 'clients' | 'staff' | 'downloads' | 'pricing'>('controls');
+Diff Line 103: +  // Susie Active Tab State (added 'emails')
+Diff Line 104: +  const [susieActiveTab, setSusieActiveTab] = useState<'controls' | 'orders' | 'inventory' | 'clients' | 'staff' | 'downloads' | 'pricing' | 'emails'>('controls');
+Diff Line 105: +
+Diff Line 106: +  // Redesigned Controls Dashboard States
+Diff Line 107: +  const [operationHours, setOperationHours] = useState<{ day: string; open: string; close: string; closed: boolean; }[]>(() => {
+Diff Line 108: +    if (typeof window !== 'undefined') {
+Diff Line 109: +      const stored = localStorage.getItem('marche_operation_hours');
+Diff Line 110: +      if (stored) return JSON.parse(stored);
+Diff Line 111: +    }
+Diff Line 112: +    return [
+Diff Line 113: +      { day: 'Lundi / Monday', open: '08:00', close: '18:30', closed: true },
+Diff Line 114: +      { day: 'Mardi / Tuesday', open: '08:00', close: '18:30', closed: false },
+Diff Line 115: +      { day: 'Mercredi / Wednesday', open: '08:00', close: '18:30', closed: false },
+Diff Line 116: +      { day: 'Jeudi / Thursday', open: '08:00', close: '18:30', closed: false },
+Diff Line 117: +      { day: 'Vendredi / Friday', open: '08:00', close: '18:30', closed: false },
+Diff Line 118: +      { day: 'Samedi / Saturday', open: '09:00', close: '17:00', closed: false },
+========================================
+Line 837: +                          susieActiveTab === btn.tab && adminViewMode === 'portal'
+--- CONTEXT ---
+Diff Line 822: +                      { tab: 'orders', icon: <ClipboardList className="w-3.5 h-3.5" />, labelFr: 'Commandes', labelEn: 'Orders' },
+Diff Line 823: +                      { tab: 'inventory', icon: <ShoppingBag className="w-3.5 h-3.5" />, labelFr: 'Catalogue', labelEn: 'Catalog' },
+Diff Line 824: +                      { tab: 'clients', icon: <Users className="w-3.5 h-3.5" />, labelFr: 'Clientèle', labelEn: 'Clients' },
+Diff Line 825: +                      { tab: 'staff', icon: <Clock className="w-3.5 h-3.5" />, labelFr: 'Quarts & Paie', labelEn: 'Shifts Log' },
+Diff Line 826: +                      { tab: 'downloads', icon: <Download className="w-3.5 h-3.5" />, labelFr: 'Intégrations & POS', labelEn: 'POS & Downloads' },
+Diff Line 827: +                      { tab: 'pricing', icon: <Receipt className="w-3.5 h-3.5" />, labelFr: 'Reçus & Tarifs', labelEn: 'Receipts & Pricing' }
+Diff Line 828: +                    ].map(btn => (
+Diff Line 829: +                      <button
+Diff Line 830: +                        key={btn.tab}
+Diff Line 831: +                        type="button"
+Diff Line 832: +                        onClick={() => {
+Diff Line 833: +                          setSusieActiveTab(btn.tab as any);
+Diff Line 834: +                          setAdminViewMode('portal');
+Diff Line 835: +                        }}
+Diff Line 836: +                        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 837: +                          susieActiveTab === btn.tab && adminViewMode === 'portal'
+Diff Line 838: +                            ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 839: +                            : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 840: +                        }`}
+Diff Line 841: +                      >
+Diff Line 842: +                        {btn.icon}
+Diff Line 843: +                        <span>{language === 'fr' ? btn.labelFr : btn.labelEn}</span>
+Diff Line 844: +                      </button>
+Diff Line 845: +                    ))}
+Diff Line 846: </div>
+Diff Line 847: </div>
+Diff Line 848: 
+Diff Line 849: -                {/* Navigation Items (Middle Section) */}
+Diff Line 850: -                <div className="flex flex-wrap items-center justify-center gap-1 bg-stone-800 p-1.5 rounded-2xl border border-stone-700 w-full xl:w-auto font-sans">
+Diff Line 851: -                  <button
+========================================
+Line 855: -                      susieActiveTab === 'controls'
+--- CONTEXT ---
+Diff Line 840: +                        }`}
+Diff Line 841: +                      >
+Diff Line 842: +                        {btn.icon}
+Diff Line 843: +                        <span>{language === 'fr' ? btn.labelFr : btn.labelEn}</span>
+Diff Line 844: +                      </button>
+Diff Line 845: +                    ))}
+Diff Line 846: </div>
+Diff Line 847: </div>
+Diff Line 848: 
+Diff Line 849: -                {/* Navigation Items (Middle Section) */}
+Diff Line 850: -                <div className="flex flex-wrap items-center justify-center gap-1 bg-stone-800 p-1.5 rounded-2xl border border-stone-700 w-full xl:w-auto font-sans">
+Diff Line 851: -                  <button
+Diff Line 852: -                    type="button"
+Diff Line 853: -                    onClick={() => setSusieActiveTab('controls')}
+Diff Line 854: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 855: -                      susieActiveTab === 'controls'
+Diff Line 856: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 857: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 858: -                    }`}
+Diff Line 859: -                  >
+Diff Line 860: -                    <Settings className="w-3.5 h-3.5" />
+Diff Line 861: -                    <span>{language === 'fr' ? 'Contrôles' : 'Controls'}</span>
+Diff Line 862: -                  </button>
+Diff Line 863: -                  <button
+Diff Line 864: -                    type="button"
+Diff Line 865: -                    onClick={() => setSusieActiveTab('orders')}
+Diff Line 866: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 867: -                      susieActiveTab === 'orders'
+Diff Line 868: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 869: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+========================================
+Line 867: -                      susieActiveTab === 'orders'
+--- CONTEXT ---
+Diff Line 852: -                    type="button"
+Diff Line 853: -                    onClick={() => setSusieActiveTab('controls')}
+Diff Line 854: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 855: -                      susieActiveTab === 'controls'
+Diff Line 856: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 857: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 858: -                    }`}
+Diff Line 859: -                  >
+Diff Line 860: -                    <Settings className="w-3.5 h-3.5" />
+Diff Line 861: -                    <span>{language === 'fr' ? 'Contrôles' : 'Controls'}</span>
+Diff Line 862: -                  </button>
+Diff Line 863: -                  <button
+Diff Line 864: -                    type="button"
+Diff Line 865: -                    onClick={() => setSusieActiveTab('orders')}
+Diff Line 866: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 867: -                      susieActiveTab === 'orders'
+Diff Line 868: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 869: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 870: -                    }`}
+Diff Line 871: -                  >
+Diff Line 872: -                    <ClipboardList className="w-3.5 h-3.5" />
+Diff Line 873: -                    <span>{language === 'fr' ? 'Commandes' : 'Orders'}</span>
+Diff Line 874: -                  </button>
+Diff Line 875: -                  <button
+Diff Line 876: -                    type="button"
+Diff Line 877: -                    onClick={() => setSusieActiveTab('inventory')}
+Diff Line 878: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 879: -                      susieActiveTab === 'inventory'
+Diff Line 880: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 881: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+========================================
+Line 879: -                      susieActiveTab === 'inventory'
+--- CONTEXT ---
+Diff Line 864: -                    type="button"
+Diff Line 865: -                    onClick={() => setSusieActiveTab('orders')}
+Diff Line 866: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 867: -                      susieActiveTab === 'orders'
+Diff Line 868: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 869: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 870: -                    }`}
+Diff Line 871: -                  >
+Diff Line 872: -                    <ClipboardList className="w-3.5 h-3.5" />
+Diff Line 873: -                    <span>{language === 'fr' ? 'Commandes' : 'Orders'}</span>
+Diff Line 874: -                  </button>
+Diff Line 875: -                  <button
+Diff Line 876: -                    type="button"
+Diff Line 877: -                    onClick={() => setSusieActiveTab('inventory')}
+Diff Line 878: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 879: -                      susieActiveTab === 'inventory'
+Diff Line 880: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 881: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 882: -                    }`}
+Diff Line 883: -                  >
+Diff Line 884: -                    <ShoppingBag className="w-3.5 h-3.5" />
+Diff Line 885: -                    <span>{language === 'fr' ? 'Catalogue' : 'Catalog'}</span>
+Diff Line 886: -                  </button>
+Diff Line 887: -                  <button
+Diff Line 888: -                    type="button"
+Diff Line 889: -                    onClick={() => setSusieActiveTab('clients')}
+Diff Line 890: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 891: -                      susieActiveTab === 'clients'
+Diff Line 892: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 893: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+========================================
+Line 891: -                      susieActiveTab === 'clients'
+--- CONTEXT ---
+Diff Line 876: -                    type="button"
+Diff Line 877: -                    onClick={() => setSusieActiveTab('inventory')}
+Diff Line 878: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 879: -                      susieActiveTab === 'inventory'
+Diff Line 880: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 881: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 882: -                    }`}
+Diff Line 883: -                  >
+Diff Line 884: -                    <ShoppingBag className="w-3.5 h-3.5" />
+Diff Line 885: -                    <span>{language === 'fr' ? 'Catalogue' : 'Catalog'}</span>
+Diff Line 886: -                  </button>
+Diff Line 887: -                  <button
+Diff Line 888: -                    type="button"
+Diff Line 889: -                    onClick={() => setSusieActiveTab('clients')}
+Diff Line 890: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 891: -                      susieActiveTab === 'clients'
+Diff Line 892: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 893: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 894: -                    }`}
+Diff Line 895: -                  >
+Diff Line 896: -                    <Users className="w-3.5 h-3.5" />
+Diff Line 897: -                    <span>{language === 'fr' ? 'Clientèle' : 'Clients'}</span>
+Diff Line 898: -                  </button>
+Diff Line 899: -                  <button
+Diff Line 900: -                    type="button"
+Diff Line 901: -                    onClick={() => setSusieActiveTab('staff')}
+Diff Line 902: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 903: -                      susieActiveTab === 'staff'
+Diff Line 904: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 905: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+========================================
+Line 903: -                      susieActiveTab === 'staff'
+--- CONTEXT ---
+Diff Line 888: -                    type="button"
+Diff Line 889: -                    onClick={() => setSusieActiveTab('clients')}
+Diff Line 890: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 891: -                      susieActiveTab === 'clients'
+Diff Line 892: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 893: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 894: -                    }`}
+Diff Line 895: -                  >
+Diff Line 896: -                    <Users className="w-3.5 h-3.5" />
+Diff Line 897: -                    <span>{language === 'fr' ? 'Clientèle' : 'Clients'}</span>
+Diff Line 898: -                  </button>
+Diff Line 899: -                  <button
+Diff Line 900: -                    type="button"
+Diff Line 901: -                    onClick={() => setSusieActiveTab('staff')}
+Diff Line 902: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 903: -                      susieActiveTab === 'staff'
+Diff Line 904: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 905: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 906: -                    }`}
+Diff Line 907: -                  >
+Diff Line 908: -                    <Clock className="w-3.5 h-3.5" />
+Diff Line 909: -                    <span>{language === 'fr' ? 'Quarts & Paie' : 'Shifts Log'}</span>
+Diff Line 910: -                  </button>
+Diff Line 911: +                {/* Middle Row: Centered Orange MESSAGERIE Button */}
+Diff Line 912: +                <div className="flex justify-center w-full py-1 border-t border-b border-stone-800">
+Diff Line 913: <button
+Diff Line 914: type="button"
+Diff Line 915: -                    onClick={() => setSusieActiveTab('downloads')}
+Diff Line 916: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 917: -                      susieActiveTab === 'downloads'
+========================================
+Line 917: -                      susieActiveTab === 'downloads'
+--- CONTEXT ---
+Diff Line 902: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 903: -                      susieActiveTab === 'staff'
+Diff Line 904: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 905: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 906: -                    }`}
+Diff Line 907: -                  >
+Diff Line 908: -                    <Clock className="w-3.5 h-3.5" />
+Diff Line 909: -                    <span>{language === 'fr' ? 'Quarts & Paie' : 'Shifts Log'}</span>
+Diff Line 910: -                  </button>
+Diff Line 911: +                {/* Middle Row: Centered Orange MESSAGERIE Button */}
+Diff Line 912: +                <div className="flex justify-center w-full py-1 border-t border-b border-stone-800">
+Diff Line 913: <button
+Diff Line 914: type="button"
+Diff Line 915: -                    onClick={() => setSusieActiveTab('downloads')}
+Diff Line 916: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 917: -                      susieActiveTab === 'downloads'
+Diff Line 918: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 919: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 920: -                    }`}
+Diff Line 921: -                  >
+Diff Line 922: -                    <Download className="w-3.5 h-3.5" />
+Diff Line 923: -                    <span>{language === 'fr' ? 'Intégrations & POS' : 'POS & Downloads'}</span>
+Diff Line 924: -                  </button>
+Diff Line 925: -                  <button
+Diff Line 926: -                    type="button"
+Diff Line 927: -                    onClick={() => setSusieActiveTab('pricing')}
+Diff Line 928: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 929: -                      susieActiveTab === 'pricing'
+Diff Line 930: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 931: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+========================================
+Line 929: -                      susieActiveTab === 'pricing'
+--- CONTEXT ---
+Diff Line 914: type="button"
+Diff Line 915: -                    onClick={() => setSusieActiveTab('downloads')}
+Diff Line 916: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 917: -                      susieActiveTab === 'downloads'
+Diff Line 918: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 919: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 920: -                    }`}
+Diff Line 921: -                  >
+Diff Line 922: -                    <Download className="w-3.5 h-3.5" />
+Diff Line 923: -                    <span>{language === 'fr' ? 'Intégrations & POS' : 'POS & Downloads'}</span>
+Diff Line 924: -                  </button>
+Diff Line 925: -                  <button
+Diff Line 926: -                    type="button"
+Diff Line 927: -                    onClick={() => setSusieActiveTab('pricing')}
+Diff Line 928: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 929: -                      susieActiveTab === 'pricing'
+Diff Line 930: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 931: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 932: +                    onClick={() => {
+Diff Line 933: +                      setSusieActiveTab('emails');
+Diff Line 934: +                      setAdminViewMode('portal');
+Diff Line 935: +                    }}
+Diff Line 936: +                    className={`px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer flex items-center gap-2 shadow-lg border ${
+Diff Line 937: +                      susieActiveTab === 'emails' && adminViewMode === 'portal'
+Diff Line 938: +                        ? 'bg-orange-600 text-white border-orange-500 shadow-orange-600/30'
+Diff Line 939: +                        : 'bg-orange-500 hover:bg-orange-600 text-stone-950 border-orange-400 hover:shadow-orange-500/20'
+Diff Line 940: }`}
+Diff Line 941: >
+Diff Line 942: -                    <Receipt className="w-3.5 h-3.5" />
+Diff Line 943: -                    <span>{language === 'fr' ? 'Reçus & Tarifs' : 'Receipts & Pricing'}</span>
+========================================
+Line 937: +                      susieActiveTab === 'emails' && adminViewMode === 'portal'
+--- CONTEXT ---
+Diff Line 922: -                    <Download className="w-3.5 h-3.5" />
+Diff Line 923: -                    <span>{language === 'fr' ? 'Intégrations & POS' : 'POS & Downloads'}</span>
+Diff Line 924: -                  </button>
+Diff Line 925: -                  <button
+Diff Line 926: -                    type="button"
+Diff Line 927: -                    onClick={() => setSusieActiveTab('pricing')}
+Diff Line 928: -                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 929: -                      susieActiveTab === 'pricing'
+Diff Line 930: -                        ? 'bg-amber-500 text-stone-950 shadow font-bold'
+Diff Line 931: -                        : 'text-stone-300 hover:text-white hover:bg-stone-700/60 font-medium'
+Diff Line 932: +                    onClick={() => {
+Diff Line 933: +                      setSusieActiveTab('emails');
+Diff Line 934: +                      setAdminViewMode('portal');
+Diff Line 935: +                    }}
+Diff Line 936: +                    className={`px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer flex items-center gap-2 shadow-lg border ${
+Diff Line 937: +                      susieActiveTab === 'emails' && adminViewMode === 'portal'
+Diff Line 938: +                        ? 'bg-orange-600 text-white border-orange-500 shadow-orange-600/30'
+Diff Line 939: +                        : 'bg-orange-500 hover:bg-orange-600 text-stone-950 border-orange-400 hover:shadow-orange-500/20'
+Diff Line 940: }`}
+Diff Line 941: >
+Diff Line 942: -                    <Receipt className="w-3.5 h-3.5" />
+Diff Line 943: -                    <span>{language === 'fr' ? 'Reçus & Tarifs' : 'Receipts & Pricing'}</span>
+Diff Line 944: +                    <Mail className="w-4 h-4 animate-bounce" />
+Diff Line 945: +                    <span>MESSAGERIE (SMTP RELAY)</span>
+Diff Line 946: </button>
+Diff Line 947: </div>
+Diff Line 948: 
+Diff Line 949: -                {/* Logout / Right Section */}
+Diff Line 950: -                <button
+Diff Line 951: -                  type="button"
+========================================
+Line 964: -              {susieActiveTab === 'controls' && (
+--- CONTEXT ---
+Diff Line 949: -                {/* Logout / Right Section */}
+Diff Line 950: -                <button
+Diff Line 951: -                  type="button"
+Diff Line 952: -                  onClick={() => {
+Diff Line 953: -                    setIsAdminAuthenticated(false);
+Diff Line 954: -                    setActivePortal('none');
+Diff Line 955: -                  }}
+Diff Line 956: -                  className="w-full xl:w-auto px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-widest rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer hover:shadow-lg font-sans"
+Diff Line 957: -                >
+Diff Line 958: -                  <LogOut className="w-4 h-4" />
+Diff Line 959: -                  <span>{language === 'fr' ? 'Déconnexion' : 'Log Out'}</span>
+Diff Line 960: -                </button>
+Diff Line 961: -
+Diff Line 962: -              </div>
+Diff Line 963: -
+Diff Line 964: -              {susieActiveTab === 'controls' && (
+Diff Line 965: -                <div className="space-y-10">
+Diff Line 966: -
+Diff Line 967: -              {/* Quick Status / Control Widgets */}
+Diff Line 968: -              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+Diff Line 969: -
+Diff Line 970: -                {/* Store status broads */}
+Diff Line 971: -                <div className="bg-white rounded-2xl border border-stone-200 p-5 space-y-3">
+Diff Line 972: -                  <label className="text-[10px] font-bold uppercase tracking-wider text-stone-400">État du Magasin</label>
+Diff Line 973: -                  <div className="flex items-center gap-3">
+Diff Line 974: -                    <span className={`w-2.5 h-2.5 rounded-full ${settings.storeStatus === 'Open' ? 'bg-brand-green-600 animate-pulse' : 'bg-rose-500'}`} />
+Diff Line 975: -                    <span className="font-display font-bold text-stone-800 text-lg">Actuellement {settings.storeStatus === 'Open' ? 'Ouvert' : 'Fermé'}</span>
+Diff Line 976: -                  </div>
+Diff Line 977: -                  <div className="flex gap-2 pt-1">
+Diff Line 978: -                    <button
+========================================
+Line 1149: +                  {susieActiveTab === 'controls' && (
+--- CONTEXT ---
+Diff Line 1134: -                                  if (typeof reader.result === 'string') {
+Diff Line 1135: -                                    const s = { ...settings, logoUrl: reader.result };
+Diff Line 1136: -                                    setSettings(s);
+Diff Line 1137: -                                    saveSettings(s);
+Diff Line 1138: -                                  }
+Diff Line 1139: -                                };
+Diff Line 1140: -                                reader.readAsDataURL(file);
+Diff Line 1141: -                              }
+Diff Line 1142: -                            }}
+Diff Line 1143: -                          />
+Diff Line 1144: -                        </label>
+Diff Line 1145: -                      </div>
+Diff Line 1146: -                    </div>
+Diff Line 1147: +              {adminViewMode === 'portal' ? (
+Diff Line 1148: +                <>
+Diff Line 1149: +                  {susieActiveTab === 'controls' && (
+Diff Line 1150: +                    <div className="space-y-8" id="susie-controls-tab">
+Diff Line 1151: +
+Diff Line 1152: +                      {/* ========================================================================= */}
+Diff Line 1153: +                      {/* SECTION A: OPERATIONS AREA (NICE AND SMALL AT THE TOP)                   */}
+Diff Line 1154: +                      {/* ========================================================================= */}
+Diff Line 1155: +                      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch font-sans">
+Diff Line 1156: +
+Diff Line 1157: +                        {/* 1. Operation Hours Configuration (Schedule) */}
+Diff Line 1158: +                        <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+Diff Line 1159: +                          <div>
+Diff Line 1160: +                            <div className="flex items-center gap-1.5 text-stone-805">
+Diff Line 1161: +                              <span className="text-xs">⏰</span>
+Diff Line 1162: +                              <span className="text-[10px] font-black uppercase tracking-wider text-stone-550">
+Diff Line 1163: +                                {language === 'fr' ? "Horaires d'Ouverture" : "Store Hours"}
+========================================
+Line 1315: -              {susieActiveTab === 'orders' && (
+--- CONTEXT ---
+Diff Line 1300: +                                    type="button"
+Diff Line 1301: +                                    onClick={() => {
+Diff Line 1302: +                                      const updated = slideshowImages.filter(img => img.id !== slide.id);
+Diff Line 1303: +                                      setSlideshowImages(updated);
+Diff Line 1304: +                                      localStorage.setItem('marche_slideshow_images', JSON.stringify(updated));
+Diff Line 1305: +                                    }}
+Diff Line 1306: +                                    className="text-rose-600 hover:text-rose-800 cursor-pointer"
+Diff Line 1307: +                                  >
+Diff Line 1308: +                                    ✕
+Diff Line 1309: +                                  </button>
+Diff Line 1310: +                                </div>
+Diff Line 1311: +                              </div>
+Diff Line 1312: +                            ))}
+Diff Line 1313: +                          </div>
+Diff Line 1314: 
+Diff Line 1315: -              {susieActiveTab === 'orders' && (
+Diff Line 1316: -              /* 1. Client Orders Board (Fulfillment log) */
+Diff Line 1317: -              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Diff Line 1318: -                <div>
+Diff Line 1319: -                  <h4 className="font-display font-extrabold text-xl text-stone-900 flex items-center gap-2">
+Diff Line 1320: -                    <ClipboardList className="w-5.5 h-5.5 text-brand-green-700" />
+Diff Line 1321: -                    <span>Tableau des Commandes Client ({orders.length})</span>
+Diff Line 1322: -                  </h4>
+Diff Line 1323: -                  <p className="text-xs text-stone-500">Mettez à jour le statut au fur et à mesure que l'équipe d'étalage emballe les denrées.</p>
+Diff Line 1324: -                </div>
+Diff Line 1325: +                          <form
+Diff Line 1326: +                            onSubmit={(e) => {
+Diff Line 1327: +                              e.preventDefault();
+Diff Line 1328: +                              if (!newSlideUrl) return;
+Diff Line 1329: +                              const newSlide = {
+========================================
+Line 1459: -              {susieActiveTab === 'inventory' && (
+--- CONTEXT ---
+Diff Line 1444: +                                  ✕
+Diff Line 1445: </button>
+Diff Line 1446: -                              ) : (
+Diff Line 1447: -                                <span className="text-stone-400 text-[10px]">Complété</span>
+Diff Line 1448: -                              )}
+Diff Line 1449: -                            </td>
+Diff Line 1450: -                          </tr>
+Diff Line 1451: -                        ))}
+Diff Line 1452: -                      </tbody>
+Diff Line 1453: -                    </table>
+Diff Line 1454: -                  </div>
+Diff Line 1455: -                )}
+Diff Line 1456: -              </div>
+Diff Line 1457: -              )}
+Diff Line 1458: -
+Diff Line 1459: -              {susieActiveTab === 'inventory' && (
+Diff Line 1460: -              /* 2. Inventory CRUD Management table */
+Diff Line 1461: -              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+Diff Line 1462: -
+Diff Line 1463: -                {/* List & Quick edits */}
+Diff Line 1464: -                <div className="lg:col-span-8 bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Diff Line 1465: -                  <div className="flex justify-between items-center border-b border-stone-100 pb-3">
+Diff Line 1466: -                    <h4 className="font-display font-extrabold text-lg text-stone-900">Catalogue des Vivres ({products.length})</h4>
+Diff Line 1467: -                    <span className="text-xs text-stone-400 font-medium">Contrôle instantané des stocks physiques</span>
+Diff Line 1468: -                  </div>
+Diff Line 1469: +                              </div>
+Diff Line 1470: +                            ))}
+Diff Line 1471: +                          </div>
+Diff Line 1472: 
+Diff Line 1473: -                  <div className="overflow-x-auto max-h-96">
+========================================
+Line 1952: -              {susieActiveTab === 'clients' && (
+--- CONTEXT ---
+Diff Line 1937: +                                                : 'hover:bg-stone-200 text-stone-750 font-medium'
+Diff Line 1938: +                                          }`}
+Diff Line 1939: +                                        >
+Diff Line 1940: +                                          {day}
+Diff Line 1941: +                                          {hasTasks && !isSelected && (
+Diff Line 1942: +                                            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+Diff Line 1943: +                                          )}
+Diff Line 1944: +                                        </button>
+Diff Line 1945: +                                      );
+Diff Line 1946: +                                    }
+Diff Line 1947: +                                    return cells;
+Diff Line 1948: +                                  })()}
+Diff Line 1949: +                                </div>
+Diff Line 1950: +                              </div>
+Diff Line 1951: 
+Diff Line 1952: -              {susieActiveTab === 'clients' && (
+Diff Line 1953: -              /* 2.5 DATABASE TABLE: MILLIONS OF USERS ISOLATION PANEL */
+Diff Line 1954: -              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Diff Line 1955: -                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-stone-100 pb-4">
+Diff Line 1956: +                              {/* Right: Tasks List for Selected Date */}
+Diff Line 1957: +                              <div className="md:col-span-7 space-y-3">
+Diff Line 1958: +                                <div className="flex justify-between items-center bg-stone-50 p-2 rounded-xl border border-stone-150">
+Diff Line 1959: +                                  <p className="text-[10px] font-black uppercase text-stone-500 tracking-wider">
+Diff Line 1960: +                                    📅 {new Date(selectedPersonalDate).toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-US', { dateStyle: 'medium' })}
+Diff Line 1961: +                                  </p>
+Diff Line 1962: +                                  <span className="bg-indigo-50 text-indigo-750 font-mono text-[9px] font-black px-2 py-0.5 rounded-md">
+Diff Line 1963: +                                    {personalTasks.filter(t => t.date === selectedPersonalDate).length} {language === 'fr' ? 'Tâches' : 'Tasks'}
+Diff Line 1964: +                                  </span>
+Diff Line 1965: +                                </div>
+Diff Line 1966: +
+========================================
+Line 2263: +              {susieActiveTab === 'emails' && (
+--- CONTEXT ---
+Diff Line 2248: +
+Diff Line 2249: +                        </div>
+Diff Line 2250: +
+Diff Line 2251: +                      </div>
+Diff Line 2252: +
+Diff Line 2253: +                    </div>
+Diff Line 2254: +                  )}
+Diff Line 2255: +
+Diff Line 2256: +                  </div>
+Diff Line 2257: +                </div>
+Diff Line 2258: +
+Diff Line 2259: +              </div>
+Diff Line 2260: +              </div>
+Diff Line 2261: +              )}
+Diff Line 2262: +
+Diff Line 2263: +              {susieActiveTab === 'emails' && (
+Diff Line 2264: +                <div className="space-y-6 animate-fade-in font-sans" id="susie-emails-module">
+Diff Line 2265: +
+Diff Line 2266: +                  {/* Outbox Stats and Filters */}
+Diff Line 2267: +                  <div className="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-6">
+Diff Line 2268: +                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-stone-150 pb-4">
+Diff Line 2269: +                      <div>
+Diff Line 2270: +                        <h4 className="font-display font-black text-stone-900 text-lg leading-tight flex items-center gap-2">
+Diff Line 2271: +                          <Mail className="w-5 h-5 text-orange-500" />
+Diff Line 2272: +                          <span>{language === 'fr' ? 'Messagerie Outbox (Relais SMTP)' : 'SMTP Outbox Messaging Hub'}</span>
+Diff Line 2273: +                        </h4>
+Diff Line 2274: +                        <p className="text-xs text-stone-500 font-medium mt-1">
+Diff Line 2275: +                          {language === 'fr'
+Diff Line 2276: +                            ? 'Historique des reçus transactionnels et courriels envoyés via Resend.'
+Diff Line 2277: +                            : 'Real-time outbox tracking and transactional SMTP dispatch logs.'}
+========================================
+Line 2513: +              {susieActiveTab === 'orders' && (
+--- CONTEXT ---
+Diff Line 2498: +                                <>
+Diff Line 2499: +                                  <Send className="w-3.5 h-3.5" />
+Diff Line 2500: +                                  <span>{language === 'fr' ? 'Relais SMTP Direct' : 'Direct SMTP Relay'}</span>
+Diff Line 2501: +                                </>
+Diff Line 2502: +                              )}
+Diff Line 2503: +                            </button>
+Diff Line 2504: +                          </div>
+Diff Line 2505: +                        </form>
+Diff Line 2506: +                      </div>
+Diff Line 2507: +                    </div>
+Diff Line 2508: +                  )}
+Diff Line 2509: +
+Diff Line 2510: +                </div>
+Diff Line 2511: +              )}
+Diff Line 2512: +
+Diff Line 2513: +              {susieActiveTab === 'orders' && (
+Diff Line 2514: +              /* 1. Client Orders Board (Fulfillment log) */
+Diff Line 2515: +              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Diff Line 2516: +                <div>
+Diff Line 2517: +                  <h4 className="font-display font-extrabold text-xl text-stone-900 flex items-center gap-2">
+Diff Line 2518: +                    <ClipboardList className="w-5.5 h-5.5 text-brand-green-700" />
+Diff Line 2519: +                    <span>Tableau des Commandes Client ({orders.length})</span>
+Diff Line 2520: +                  </h4>
+Diff Line 2521: +                  <p className="text-xs text-stone-500">Mettez à jour le statut au fur et à mesure que l'équipe d'étalage emballe les denrées.</p>
+Diff Line 2522: +                </div>
+Diff Line 2523: +
+Diff Line 2524: +                {orders.length === 0 ? (
+Diff Line 2525: +                  <p className="text-center py-12 text-stone-400 text-xs italic bg-stone-50 border border-dashed rounded-xl">
+Diff Line 2526: +                    Aucune commande n'a encore été enregistrée sur le serveur aujourd'hui.
+Diff Line 2527: +                  </p>
+========================================
+Line 2591: +              {susieActiveTab === 'inventory' && (
+--- CONTEXT ---
+Diff Line 2576: +                                   or.status === 'preparing' ? 'Marquer Prêt' : 'Finaliser'}
+Diff Line 2577: +                                </button>
+Diff Line 2578: +                              ) : (
+Diff Line 2579: +                                <span className="text-stone-400 text-[10px]">Complété</span>
+Diff Line 2580: +                              )}
+Diff Line 2581: +                            </td>
+Diff Line 2582: +                          </tr>
+Diff Line 2583: +                        ))}
+Diff Line 2584: +                      </tbody>
+Diff Line 2585: +                    </table>
+Diff Line 2586: +                  </div>
+Diff Line 2587: +                )}
+Diff Line 2588: +              </div>
+Diff Line 2589: +              )}
+Diff Line 2590: +
+Diff Line 2591: +              {susieActiveTab === 'inventory' && (
+Diff Line 2592: +                <div className="space-y-6">
+Diff Line 2593: +                  {/* Catalogue Sub-Navigation Bar */}
+Diff Line 2594: +                  <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-4">
+Diff Line 2595: +                    <button
+Diff Line 2596: +                      type="button"
+Diff Line 2597: +                      onClick={() => setCatalogSubTab('products')}
+Diff Line 2598: +                      className={`flex items-center gap-2 px-4.5 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+Diff Line 2599: +                        catalogSubTab === 'products'
+Diff Line 2600: +                          ? 'bg-amber-500 text-stone-950 font-bold shadow'
+Diff Line 2601: +                          : 'bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900 font-medium'
+Diff Line 2602: +                      }`}
+Diff Line 2603: +                    >
+Diff Line 2604: +                      <ShoppingBag className="w-3.5 h-3.5" />
+Diff Line 2605: +                      <span>{language === 'fr' ? 'Étalage & Prix' : 'Storefront & Prices'}</span>
+========================================
+Line 3568: +              {susieActiveTab === 'clients' && (
+--- CONTEXT ---
+Diff Line 3553: +                              className="w-full py-2.5 bg-stone-900 hover:bg-stone-850 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer shadow"
+Diff Line 3554: +                            >
+Diff Line 3555: +                              <Printer className="w-3.5 h-3.5 text-amber-500" />
+Diff Line 3556: +                              <span>{language === 'fr' ? "Imprimer la planche" : "Print Labels Sheet"}</span>
+Diff Line 3557: +                            </button>
+Diff Line 3558: +                          </div>
+Diff Line 3559: +                        </div>
+Diff Line 3560: +
+Diff Line 3561: +                      </div>
+Diff Line 3562: +                    </div>
+Diff Line 3563: +                  )}
+Diff Line 3564: +
+Diff Line 3565: +                </div>
+Diff Line 3566: +              )}
+Diff Line 3567: +
+Diff Line 3568: +              {susieActiveTab === 'clients' && (
+Diff Line 3569: +              /* 2.5 DATABASE TABLE: MILLIONS OF USERS ISOLATION PANEL */
+Diff Line 3570: +              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Diff Line 3571: +                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-stone-100 pb-4">
+Diff Line 3572: <div>
+Diff Line 3573: <h4 className="font-display font-extrabold text-xl text-stone-900 flex items-center gap-2">
+Diff Line 3574: <Users className="w-5.5 h-5.5 text-amber-600" />
+Diff Line 3575: <span>Audition de la Clientèle Isolée (Base de Données Locale)</span>
+Diff Line 3576: </h4>
+Diff Line 3577: <p className="text-xs text-stone-500 mt-1">
+Diff Line 3578: Suivi en temps réel de tous les comptes clients indépendants. Chaque compte dispose de son propre ID, code PIN d'accès, points cumulés et historique de commandes strictement isolés.
+Diff Line 3579: </p>
+Diff Line 3580: </div>
+Diff Line 3581: <div className="bg-amber-50 rounded-xl border border-amber-200 px-3 py-1.5 text-amber-800 text-[11px] font-bold flex items-center gap-1">
+Diff Line 3582: <ShieldCheck className="w-3.5 h-3.5" />
+========================================

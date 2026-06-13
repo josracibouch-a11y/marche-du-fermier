@@ -1,0 +1,585 @@
+Line 2083 | Divs: 0-0 (Net: 0) | Braces: 1-1 (Net: 0) | Parens: 0-0 (Net: 0) | Content: <span>{language === 'fr' ? 'Déconnexion' : 'Log Out'}</span>
+Line 2085 | Divs: 0-1 (Net:-1) | Braces: 0-0 (Net: 0) | Parens: 0-0 (Net: 0) | Content: </div>
+Line 2087 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 0) | Parens: 0-0 (Net: 0) | Content: </div>
+Line 2089 | Divs: 0-0 (Net:-2) | Braces: 1-0 (Net: 1) | Parens: 1-0 (Net: 1) | Content: {adminViewMode === 'portal' ? (
+Line 2091 | Divs: 0-0 (Net:-2) | Braces: 1-0 (Net: 2) | Parens: 1-0 (Net: 2) | Content: {susieActiveTab === 'controls' && (
+Line 2092 | Divs: 1-0 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-8" id="susie-controls-tab">
+Line 2097 | Divs: 1-0 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch font-sans">
+Line 2100 | Divs: 1-0 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+Line 2101 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 2102 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center gap-1.5 text-stone-805">
+Line 2105 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Horaires d'Ouverture" : "Store Hours"}
+Line 2107 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2109 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Configurez les heures de la coopérative." : "Adjust weekly schedule."}
+Line 2111 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2113 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1.5 max-h-[120px] overflow-y-auto pr-1">
+Line 2114 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 3) | Parens: 3-1 (Net: 4) | Content: {operationHours.map((oh, idx) => (
+Line 2115 | Divs: 1-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div key={idx} className="flex items-center justify-between text-[10px] bg-stone-50/50 p-1 rounded border border-stone-150">
+Line 2117 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 2-2 (Net: 4) | Content: {language === 'fr' ? oh.day.split(' / ')[0] : oh.day.split(' / ')[1]}
+Line 2119 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div className="flex items-center gap-1">
+Line 2120 | Divs: 0-0 (Net: 4) | Braces: 1-0 (Net: 4) | Parens: 1-0 (Net: 5) | Content: {oh.closed ? (
+Line 2122 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 5) | Content: {language === 'fr' ? 'Fermé' : 'Closed'}
+Line 2124 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 5) | Content: ) : (
+Line 2126 | Divs: 0-0 (Net: 4) | Braces: 2-2 (Net: 4) | Parens: 0-0 (Net: 5) | Content: {oh.open}-{oh.close}
+Line 2128 | Divs: 0-0 (Net: 4) | Braces: 0-1 (Net: 3) | Parens: 0-1 (Net: 4) | Content: )}
+Line 2131 | Divs: 0-0 (Net: 4) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: onClick={() => {
+Line 2134 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: setOperationHours(updated);
+Line 2135 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 4) | Content: localStorage.setItem('marche_operation_hours', JSON.stringify(updated));
+Line 2136 | Divs: 0-0 (Net: 4) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: }}
+Line 2141 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: </div>
+Line 2142 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: </div>
+Line 2143 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 2) | Parens: 0-2 (Net: 2) | Content: ))}
+Line 2144 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2146 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="border-t border-stone-100 pt-2 flex gap-1.5 justify-end">
+Line 2149 | Divs: 0-0 (Net: 2) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2150 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 4) | Parens: 2-2 (Net: 2) | Content: const newHours = operationHours.map(oh => ({ ...oh, closed: false }));
+Line 2151 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setOperationHours(newHours);
+Line 2152 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: localStorage.setItem('marche_operation_hours', JSON.stringify(newHours));
+Line 2153 | Divs: 0-0 (Net: 2) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2156 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? 'Tout Ouvrir' : 'Open All'}
+Line 2158 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2159 | Divs: 0-1 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2162 | Divs: 1-0 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+Line 2163 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 2164 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center gap-1.5 text-stone-800">
+Line 2167 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Photos du Front-end" : "Slideshow Pictures"}
+Line 2169 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2171 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Gérez le carrousel de la page d'accueil." : "Manage home carousel images."}
+Line 2173 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2175 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1 max-h-[100px] overflow-y-auto pr-1">
+Line 2176 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 3) | Parens: 2-0 (Net: 4) | Content: {slideshowImages.map(slide => (
+Line 2177 | Divs: 1-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div key={slide.id} className="flex items-center justify-between text-[9px] bg-stone-50/50 p-1 rounded border border-stone-150 gap-2">
+Line 2178 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <img src={slide.url} className="w-5 h-5 rounded object-cover flex-shrink-0" />
+Line 2179 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <span className="truncate flex-1 font-medium text-stone-750">{slide.title}</span>
+Line 2180 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div className="flex items-center gap-1.5">
+Line 2183 | Divs: 0-0 (Net: 4) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: onClick={() => {
+Line 2184 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 5) | Parens: 1-1 (Net: 4) | Content: const updated = slideshowImages.map(img => img.id === slide.id ? { ...img, active: !img.active } : img);
+Line 2185 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: setSlideshowImages(updated);
+Line 2186 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 4) | Content: localStorage.setItem('marche_slideshow_images', JSON.stringify(updated));
+Line 2187 | Divs: 0-0 (Net: 4) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: }}
+Line 2188 | Divs: 0-0 (Net: 4) | Braces: 2-0 (Net: 5) | Parens: 0-0 (Net: 4) | Content: className={`px-1 rounded text-[8px] font-bold ${
+Line 2190 | Divs: 0-0 (Net: 4) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: }`}
+Line 2192 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: {slide.active ? 'ON' : 'OFF'}
+Line 2196 | Divs: 0-0 (Net: 4) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: onClick={() => {
+Line 2197 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: const updated = slideshowImages.filter(img => img.id !== slide.id);
+Line 2198 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 4) | Content: setSlideshowImages(updated);
+Line 2199 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 4) | Content: localStorage.setItem('marche_slideshow_images', JSON.stringify(updated));
+Line 2200 | Divs: 0-0 (Net: 4) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: }}
+Line 2205 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: </div>
+Line 2206 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: </div>
+Line 2207 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 2) | Parens: 0-2 (Net: 2) | Content: ))}
+Line 2208 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2211 | Divs: 0-0 (Net: 1) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onSubmit={(e) => {
+Line 2212 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: e.preventDefault();
+Line 2213 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: if (!newSlideUrl) return;
+Line 2214 | Divs: 0-0 (Net: 1) | Braces: 1-0 (Net: 5) | Parens: 0-0 (Net: 2) | Content: const newSlide = {
+Line 2215 | Divs: 0-0 (Net: 1) | Braces: 1-1 (Net: 5) | Parens: 1-1 (Net: 2) | Content: id: `slide-${Date.now()}`,
+Line 2216 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: url: newSlideUrl.trim(),
+Line 2217 | Divs: 0-0 (Net: 1) | Braces: 1-1 (Net: 5) | Parens: 1-1 (Net: 2) | Content: title: newSlideTitle.trim() || `Slide #${slideshowImages.length + 1}`,
+Line 2219 | Divs: 0-0 (Net: 1) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: };
+Line 2221 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSlideshowImages(updated);
+Line 2222 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: localStorage.setItem('marche_slideshow_images', JSON.stringify(updated));
+Line 2223 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setNewSlideUrl('');
+Line 2224 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setNewSlideTitle('');
+Line 2225 | Divs: 0-0 (Net: 1) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2228 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex gap-1">
+Line 2232 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newSlideTitle}
+Line 2233 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewSlideTitle(e.target.value)}
+Line 2239 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newSlideUrl}
+Line 2240 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewSlideUrl(e.target.value)}
+Line 2243 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2248 | Divs: 0-0 (Net: 1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Ajouter Photo" : "Add Slide"}
+Line 2251 | Divs: 0-1 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2254 | Divs: 1-0 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+Line 2255 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 2256 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center gap-1.5 text-stone-850">
+Line 2259 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Événements Publics" : "Guest Events"}
+Line 2261 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2263 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Gérez l'agenda affiché sur la TV et le site." : "Manage events shown on TV."}
+Line 2265 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2267 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1 max-h-[100px] overflow-y-auto pr-1">
+Line 2268 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 3) | Parens: 2-0 (Net: 4) | Content: {events.map(ev => (
+Line 2269 | Divs: 1-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div key={ev.id} className="flex items-center justify-between text-[9px] bg-stone-50/50 p-1.5 rounded border border-stone-150 gap-2">
+Line 2271 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: {language === 'fr' ? ev.titleFr : ev.titleEn}
+Line 2273 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <span className="text-[8px] font-mono text-stone-400 font-bold">{ev.date}</span>
+Line 2276 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 2-2 (Net: 4) | Content: onClick={() => handleDeleteEvent(ev.id)}
+Line 2281 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 4) | Content: </div>
+Line 2282 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 2) | Parens: 0-2 (Net: 2) | Content: ))}
+Line 2283 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2288 | Divs: 0-0 (Net: 1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <span>➕ {language === 'fr' ? "Créer Événement" : "Create Event"}</span>
+Line 2293 | Divs: 0-0 (Net: 1) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onSubmit={(e) => {
+Line 2294 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: handleAddEvent(e);
+Line 2295 | Divs: 0-0 (Net: 1) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: e.currentTarget.parentElement?.removeAttribute('open');
+Line 2296 | Divs: 0-0 (Net: 1) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2299 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-2 gap-1.5">
+Line 2304 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newEventTitleFr}
+Line 2305 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewEventTitleFr(e.target.value)}
+Line 2312 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newEventTitleEn}
+Line 2313 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewEventTitleEn(e.target.value)}
+Line 2316 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2317 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-2 gap-1.5">
+Line 2321 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newEventDate}
+Line 2322 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewEventDate(e.target.value)}
+Line 2329 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newEventTime}
+Line 2330 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewEventTime(e.target.value)}
+Line 2333 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2334 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-2 gap-1.5">
+Line 2338 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newEventLocFr}
+Line 2339 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewEventLocFr(e.target.value)}
+Line 2345 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newEventLocEn}
+Line 2346 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewEventLocEn(e.target.value)}
+Line 2349 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2354 | Divs: 0-0 (Net: 1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Publier Agenda" : "Publish Event"}
+Line 2358 | Divs: 0-1 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2361 | Divs: 1-0 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-2xl border border-stone-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
+Line 2362 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center justify-between gap-2">
+Line 2363 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 2364 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center gap-1.5 text-stone-850">
+Line 2367 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Logo Officiel" : "Official Logo"}
+Line 2369 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2371 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Sélectionnez votre logo PNG transparent." : "Configure PNG branding."}
+Line 2373 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2374 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="w-9 h-9 rounded-full bg-stone-50 border border-stone-200 flex items-center justify-center overflow-hidden flex-shrink-0 p-0.5">
+Line 2375 | Divs: 0-0 (Net: 3) | Braces: 2-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <Logo size={32} logoUrl={settings.logoUrl} />
+Line 2376 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2377 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2379 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex flex-col gap-1.5 border-t border-stone-100 pt-2.5">
+Line 2381 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Importer fichier" : "Upload File"}
+Line 2386 | Divs: 0-0 (Net: 2) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onChange={(e) => {
+Line 2388 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: if (file) {
+Line 2389 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: const reader = new FileReader();
+Line 2390 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 6) | Parens: 1-1 (Net: 2) | Content: reader.onloadend = () => {
+Line 2391 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 7) | Parens: 1-1 (Net: 2) | Content: if (typeof reader.result === 'string') {
+Line 2392 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 7) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, logoUrl: reader.result };
+Line 2393 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 7) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2394 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 7) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2395 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 6) | Parens: 0-0 (Net: 2) | Content: }
+Line 2396 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 5) | Parens: 0-0 (Net: 2) | Content: };
+Line 2397 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: reader.readAsDataURL(file);
+Line 2398 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: }
+Line 2399 | Divs: 0-0 (Net: 2) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2406 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={settings.logoUrl || ''}
+Line 2407 | Divs: 0-0 (Net: 2) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onChange={(e) => {
+Line 2408 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, logoUrl: e.target.value };
+Line 2409 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2410 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2411 | Divs: 0-0 (Net: 2) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2415 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 3) | Parens: 1-0 (Net: 3) | Content: {settings.logoUrl && (
+Line 2418 | Divs: 0-0 (Net: 2) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 3) | Content: onClick={() => {
+Line 2419 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 5) | Parens: 0-0 (Net: 3) | Content: const s = { ...settings, logoUrl: undefined };
+Line 2420 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 3) | Content: setSettings(s);
+Line 2421 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 3) | Content: saveSettings(s);
+Line 2422 | Divs: 0-0 (Net: 2) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 3) | Content: }}
+Line 2425 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 3) | Content: {language === 'fr' ? "Réinitialiser" : "Reset Logo"}
+Line 2427 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 2) | Parens: 0-1 (Net: 2) | Content: )}
+Line 2428 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2429 | Divs: 0-1 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2431 | Divs: 0-1 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2436 | Divs: 1-0 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-sans">
+Line 2439 | Divs: 1-0 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="lg:col-span-8 space-y-6">
+Line 2442 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-gradient-to-br from-stone-900 via-stone-850 to-stone-800 text-white rounded-3xl p-5 shadow-sm relative overflow-hidden">
+Line 2443 | Divs: 1-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="absolute top-0 right-0 p-8 opacity-5 text-8xl pointer-events-none select-none">🚜</div>
+Line 2445 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10 border-b border-white/10 pb-4 mb-4">
+Line 2446 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1">
+Line 2448 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Aperçu d'aujourd'hui" : "Today's Ledger Overview"}
+Line 2451 | Divs: 0-0 (Net: 4) | Braces: 2-2 (Net: 2) | Parens: 2-2 (Net: 2) | Content: {new Date().toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+Line 2453 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2454 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white/10 px-3 py-1.5 rounded-xl border border-white/10 text-xs font-mono">
+Line 2456 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2457 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2459 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-3 gap-4 relative z-10">
+Line 2460 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1">
+Line 2462 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Commandes" : "Active Orders"}
+Line 2465 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 1-1 (Net: 2) | Content: {orders.filter(o => o.status === 'pending' || o.status === 'preparing').length}
+Line 2467 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <p className="text-[9px] text-stone-400">{language === 'fr' ? "en attente" : "pending prep"}</p>
+Line 2468 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2469 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1 border-l border-white/10 pl-4">
+Line 2471 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Ventes POS" : "POS Revenue"}
+Line 2474 | Divs: 0-0 (Net: 4) | Braces: 1-0 (Net: 3) | Parens: 0-0 (Net: 2) | Content: ${orders
+Line 2475 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 4-4 (Net: 2) | Content: .filter(o => o.status === 'completed' && o.date === new Date().toISOString().split('T')[0])
+Line 2476 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 2-2 (Net: 2) | Content: .reduce((sum, o) => sum + o.total, 0)
+Line 2477 | Divs: 0-0 (Net: 4) | Braces: 0-1 (Net: 2) | Parens: 1-1 (Net: 2) | Content: .toFixed(2)}
+Line 2479 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <p className="text-[9px] text-stone-400">{language === 'fr' ? "aujourd'hui" : "today's register"}</p>
+Line 2480 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2481 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1 border-l border-white/10 pl-4">
+Line 2483 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Agenda Coop" : "Coop Events"}
+Line 2486 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 4-4 (Net: 2) | Content: {events.filter(e => e.date === new Date().toISOString().split('T')[0]).length}
+Line 2488 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <p className="text-[9px] text-stone-400">{language === 'fr' ? "actifs aujourd'hui" : "active today"}</p>
+Line 2489 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2490 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2491 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2494 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4">
+Line 2495 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center justify-between border-b border-stone-155 pb-3">
+Line 2496 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-0.5">
+Line 2498 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: 🔒 {language === 'fr' ? "Mon Agenda & Tâches Privées" : "Susie's Personal To-Do Calendar"}
+Line 2501 | Divs: 0-0 (Net: 4) | Braces: 1-0 (Net: 3) | Parens: 0-0 (Net: 2) | Content: {language === 'fr'
+Line 2502 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 1-1 (Net: 2) | Content: ? "Planifiez vos tâches quotidiennes d'administration (non visible au public)."
+Line 2503 | Divs: 0-0 (Net: 4) | Braces: 0-1 (Net: 2) | Parens: 1-1 (Net: 2) | Content: : "Keep track of administrative chores and business follow-ups (private)."}
+Line 2505 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2506 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2508 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+Line 2510 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="md:col-span-5 bg-stone-50 rounded-2xl p-3 border border-stone-150">
+Line 2511 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex justify-between items-center mb-3">
+Line 2513 | Divs: 0-0 (Net: 5) | Braces: 2-2 (Net: 2) | Parens: 2-2 (Net: 2) | Content: {new Date(selectedPersonalDate).toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-US', { month: 'long', year: 'numeric' })}
+Line 2515 | Divs: 1-0 (Net: 6) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex gap-1">
+Line 2518 | Divs: 0-0 (Net: 6) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2519 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: const d = new Date(selectedPersonalDate);
+Line 2520 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: d.setMonth(d.getMonth() - 1);
+Line 2521 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 4) | Parens: 3-3 (Net: 2) | Content: setSelectedPersonalDate(d.toISOString().split('T')[0]);
+Line 2522 | Divs: 0-0 (Net: 6) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2529 | Divs: 0-0 (Net: 6) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2530 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: const d = new Date(selectedPersonalDate);
+Line 2531 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: d.setMonth(d.getMonth() + 1);
+Line 2532 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 4) | Parens: 3-3 (Net: 2) | Content: setSelectedPersonalDate(d.toISOString().split('T')[0]);
+Line 2533 | Divs: 0-0 (Net: 6) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2538 | Divs: 0-1 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2539 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2541 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-500 mb-1">
+Line 2542 | Divs: 0-0 (Net: 5) | Braces: 1-0 (Net: 3) | Parens: 3-1 (Net: 4) | Content: {['D','L','M','M','J','V','S'].map((d, i) => (
+Line 2543 | Divs: 0-0 (Net: 5) | Braces: 2-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <span key={i} className="py-0.5">{d}</span>
+Line 2544 | Divs: 0-0 (Net: 5) | Braces: 0-1 (Net: 2) | Parens: 0-2 (Net: 2) | Content: ))}
+Line 2545 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2546 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-7 gap-1">
+Line 2547 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 2-1 (Net: 3) | Content: {(() => {
+Line 2548 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 3) | Content: const baseDate = new Date(selectedPersonalDate);
+Line 2549 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 3) | Content: const year = baseDate.getFullYear();
+Line 2550 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 3) | Content: const month = baseDate.getMonth();
+Line 2552 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 3) | Content: const firstDayIndex = new Date(year, month, 1).getDay();
+Line 2553 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 3) | Content: const daysCount = new Date(year, month + 1, 0).getDate();
+Line 2556 | Divs: 0-0 (Net: 5) | Braces: 1-0 (Net: 5) | Parens: 1-1 (Net: 3) | Content: for (let i = 0; i < firstDayIndex; i++) {
+Line 2557 | Divs: 1-1 (Net: 5) | Braces: 2-2 (Net: 5) | Parens: 1-1 (Net: 3) | Content: cells.push(<div key={`empty-${i}`} className="p-1"></div>);
+Line 2558 | Divs: 0-0 (Net: 5) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 3) | Content: }
+Line 2560 | Divs: 0-0 (Net: 5) | Braces: 1-0 (Net: 5) | Parens: 1-1 (Net: 3) | Content: for (let day = 1; day <= daysCount; day++) {
+Line 2561 | Divs: 0-0 (Net: 5) | Braces: 3-3 (Net: 5) | Parens: 4-4 (Net: 3) | Content: const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+Line 2563 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 3) | Content: const hasTasks = personalTasks.some(t => t.date === dateStr);
+Line 2564 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 3-3 (Net: 3) | Content: const isToday = new Date().toISOString().split('T')[0] === dateStr;
+Line 2566 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 1-0 (Net: 4) | Content: cells.push(
+Line 2568 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 5) | Parens: 0-0 (Net: 4) | Content: key={day}
+Line 2570 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 5) | Parens: 2-2 (Net: 4) | Content: onClick={() => setSelectedPersonalDate(dateStr)}
+Line 2571 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 7) | Parens: 0-0 (Net: 4) | Content: className={`p-1.5 rounded-lg text-[10px] font-black transition-all cursor-pointer relative ${
+Line 2577 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 5) | Parens: 0-0 (Net: 4) | Content: }`}
+Line 2579 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 5) | Parens: 0-0 (Net: 4) | Content: {day}
+Line 2580 | Divs: 0-0 (Net: 5) | Braces: 1-0 (Net: 6) | Parens: 1-0 (Net: 5) | Content: {hasTasks && !isSelected && (
+Line 2582 | Divs: 0-0 (Net: 5) | Braces: 0-1 (Net: 5) | Parens: 0-1 (Net: 4) | Content: )}
+Line 2584 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 0-1 (Net: 3) | Content: );
+Line 2585 | Divs: 0-0 (Net: 5) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 3) | Content: }
+Line 2587 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 1-2 (Net: 2) | Content: })()}
+Line 2588 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2589 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2592 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="md:col-span-7 space-y-3">
+Line 2593 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex justify-between items-center bg-stone-50 p-2 rounded-xl border border-stone-150">
+Line 2595 | Divs: 0-0 (Net: 5) | Braces: 2-2 (Net: 2) | Parens: 2-2 (Net: 2) | Content: 📅 {new Date(selectedPersonalDate).toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-US', { dateStyle: 'medium' })}
+Line 2598 | Divs: 0-0 (Net: 5) | Braces: 2-2 (Net: 2) | Parens: 1-1 (Net: 2) | Content: {personalTasks.filter(t => t.date === selectedPersonalDate).length} {language === 'fr' ? 'Tâches' : 'Tasks'}
+Line 2600 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2602 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-2 max-h-[160px] overflow-y-auto pr-1">
+Line 2603 | Divs: 0-0 (Net: 5) | Braces: 1-0 (Net: 3) | Parens: 2-1 (Net: 3) | Content: {personalTasks.filter(t => t.date === selectedPersonalDate).length === 0 ? (
+Line 2605 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 3) | Content: {language === 'fr' ? "Aucune tâche privée prévue." : "No personal tasks scheduled."}
+Line 2607 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 3) | Parens: 1-1 (Net: 3) | Content: ) : (
+Line 2608 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 3) | Parens: 3-1 (Net: 5) | Content: personalTasks.filter(t => t.date === selectedPersonalDate).map(task => (
+Line 2609 | Divs: 1-0 (Net: 6) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <div key={task.id} className="flex items-center justify-between p-2.5 rounded-xl border border-stone-150 bg-stone-50/20 text-xs">
+Line 2610 | Divs: 1-0 (Net: 7) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <div className="flex items-center gap-2">
+Line 2613 | Divs: 0-0 (Net: 7) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 5) | Content: checked={task.completed}
+Line 2614 | Divs: 0-0 (Net: 7) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: onChange={() => {
+Line 2615 | Divs: 0-0 (Net: 7) | Braces: 1-1 (Net: 5) | Parens: 1-1 (Net: 5) | Content: const updated = personalTasks.map(t => t.id === task.id ? { ...t, completed: !t.completed } : t);
+Line 2616 | Divs: 0-0 (Net: 7) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: setPersonalTasks(updated);
+Line 2617 | Divs: 0-0 (Net: 7) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 5) | Content: localStorage.setItem('marche_personal_tasks', JSON.stringify(updated));
+Line 2618 | Divs: 0-0 (Net: 7) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 5) | Content: }}
+Line 2621 | Divs: 0-0 (Net: 7) | Braces: 2-2 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <span className={`font-semibold text-stone-750 ${task.completed ? 'line-through text-stone-400 font-medium' : ''}`}>
+Line 2622 | Divs: 0-0 (Net: 7) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 5) | Content: {task.text}
+Line 2624 | Divs: 0-1 (Net: 6) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 5) | Content: </div>
+Line 2627 | Divs: 0-0 (Net: 6) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: onClick={() => {
+Line 2628 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: const updated = personalTasks.filter(t => t.id !== task.id);
+Line 2629 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: setPersonalTasks(updated);
+Line 2630 | Divs: 0-0 (Net: 6) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 5) | Content: localStorage.setItem('marche_personal_tasks', JSON.stringify(updated));
+Line 2631 | Divs: 0-0 (Net: 6) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 5) | Content: }}
+Line 2636 | Divs: 0-1 (Net: 5) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 5) | Content: </div>
+Line 2637 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 3) | Parens: 0-2 (Net: 3) | Content: ))
+Line 2638 | Divs: 0-0 (Net: 5) | Braces: 0-1 (Net: 2) | Parens: 0-1 (Net: 2) | Content: )}
+Line 2639 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2643 | Divs: 0-0 (Net: 4) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onSubmit={(e) => {
+Line 2644 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: e.preventDefault();
+Line 2645 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: if (!newPersonalTaskText.trim()) return;
+Line 2646 | Divs: 0-0 (Net: 4) | Braces: 1-0 (Net: 5) | Parens: 0-0 (Net: 2) | Content: const newTask = {
+Line 2647 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 5) | Parens: 1-1 (Net: 2) | Content: id: `pt-${Date.now()}`,
+Line 2649 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: text: newPersonalTaskText.trim(),
+Line 2651 | Divs: 0-0 (Net: 4) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: };
+Line 2653 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setPersonalTasks(updated);
+Line 2654 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: localStorage.setItem('marche_personal_tasks', JSON.stringify(updated));
+Line 2655 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setNewPersonalTaskText('');
+Line 2656 | Divs: 0-0 (Net: 4) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2661 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: placeholder={language === 'fr' ? "Ajouter une tâche privée..." : "Add task to selected date..."}
+Line 2662 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newPersonalTaskText}
+Line 2663 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewPersonalTaskText(e.target.value)}
+Line 2673 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2674 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2675 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2677 | Divs: 0-1 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2680 | Divs: 1-0 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="lg:col-span-4 space-y-6">
+Line 2683 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4 font-sans">
+Line 2684 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-0.5 border-b border-stone-150 pb-3">
+Line 2686 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: 📝 {language === 'fr' ? "Bloc-notes de Susie" : "Susie's Notepad"}
+Line 2689 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Notes ad-hoc enregistrées localement." : "Quick sticky reminders."}
+Line 2691 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2693 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-3 max-h-[200px] overflow-y-auto pr-1">
+Line 2694 | Divs: 0-0 (Net: 3) | Braces: 1-0 (Net: 3) | Parens: 1-0 (Net: 3) | Content: {notepadNotes.length === 0 ? (
+Line 2696 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 3) | Content: {language === 'fr' ? "Aucune note enregistrée." : "Notepad empty."}
+Line 2698 | Divs: 0-0 (Net: 3) | Braces: 0-0 (Net: 3) | Parens: 1-1 (Net: 3) | Content: ) : (
+Line 2699 | Divs: 0-0 (Net: 3) | Braces: 0-0 (Net: 3) | Parens: 2-0 (Net: 5) | Content: notepadNotes.map(note => (
+Line 2700 | Divs: 1-0 (Net: 4) | Braces: 3-3 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <div key={note.id} className={`p-3 rounded-2xl border-l-4 shadow-sm flex flex-col justify-between gap-2 transition-all ${note.color}`}>
+Line 2701 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <p className="text-[11px] font-medium leading-normal">{note.text}</p>
+Line 2702 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <div className="flex items-center justify-between text-[9px] font-bold text-stone-500 pt-1 border-t border-black/5">
+Line 2703 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 5) | Content: <span>⏱️ {note.createdAt}</span>
+Line 2706 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: onClick={() => {
+Line 2707 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: const updated = notepadNotes.filter(n => n.id !== note.id);
+Line 2708 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 5) | Content: setNotepadNotes(updated);
+Line 2709 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 5) | Content: localStorage.setItem('marche_susie_notepad', JSON.stringify(updated));
+Line 2710 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 5) | Content: }}
+Line 2713 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 5) | Content: {language === 'fr' ? "Supprimer" : "Remove"}
+Line 2715 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 5) | Content: </div>
+Line 2716 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 3) | Parens: 0-0 (Net: 5) | Content: </div>
+Line 2717 | Divs: 0-0 (Net: 3) | Braces: 0-0 (Net: 3) | Parens: 0-2 (Net: 3) | Content: ))
+Line 2718 | Divs: 0-0 (Net: 3) | Braces: 0-1 (Net: 2) | Parens: 0-1 (Net: 2) | Content: )}
+Line 2719 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2723 | Divs: 0-0 (Net: 2) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onSubmit={(e) => {
+Line 2724 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: e.preventDefault();
+Line 2725 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: if (!newNoteText.trim()) return;
+Line 2726 | Divs: 0-0 (Net: 2) | Braces: 1-0 (Net: 5) | Parens: 0-0 (Net: 2) | Content: const newNote = {
+Line 2727 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 5) | Parens: 1-1 (Net: 2) | Content: id: `note-${Date.now()}`,
+Line 2728 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: text: newNoteText.trim(),
+Line 2730 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 5) | Parens: 2-2 (Net: 2) | Content: createdAt: new Date().toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-US')
+Line 2731 | Divs: 0-0 (Net: 2) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: };
+Line 2733 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setNotepadNotes(updated);
+Line 2734 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 2-2 (Net: 2) | Content: localStorage.setItem('marche_susie_notepad', JSON.stringify(updated));
+Line 2735 | Divs: 0-0 (Net: 2) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setNewNoteText('');
+Line 2736 | Divs: 0-0 (Net: 2) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2740 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: rows={2}
+Line 2741 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: placeholder={language === 'fr' ? "Écrivez une note de rappel..." : "Type a quick sticky note reminder..."}
+Line 2742 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={newNoteText}
+Line 2743 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setNewNoteText(e.target.value)}
+Line 2747 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center justify-between gap-2">
+Line 2748 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex gap-1.5">
+Line 2749 | Divs: 0-0 (Net: 4) | Braces: 1-0 (Net: 3) | Parens: 0-0 (Net: 2) | Content: {[
+Line 2750 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 2) | Content: { color: 'bg-amber-100 border-amber-300 text-amber-900', label: '🟨' },
+Line 2751 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 2) | Content: { color: 'bg-rose-100 border-rose-300 text-rose-900', label: '🟥' },
+Line 2752 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 2) | Content: { color: 'bg-emerald-100 border-emerald-300 text-emerald-900', label: '🟩' },
+Line 2753 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 2) | Content: { color: 'bg-blue-100 border-blue-300 text-blue-900', label: '🟦' }
+Line 2754 | Divs: 0-0 (Net: 4) | Braces: 0-0 (Net: 3) | Parens: 2-0 (Net: 4) | Content: ].map(cfg => (
+Line 2756 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: key={cfg.color}
+Line 2758 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 2-2 (Net: 4) | Content: onClick={() => setNewNoteColor(cfg.color)}
+Line 2759 | Divs: 0-0 (Net: 4) | Braces: 2-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: className={`text-sm rounded hover:scale-110 transition-transform cursor-pointer ${newNoteColor === cfg.color ? 'ring-2 ring-indigo-500' : ''}`}
+Line 2761 | Divs: 0-0 (Net: 4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: {cfg.label}
+Line 2763 | Divs: 0-0 (Net: 4) | Braces: 0-1 (Net: 2) | Parens: 0-2 (Net: 2) | Content: ))}
+Line 2764 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2769 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Épingler" : "Pin Note"}
+Line 2771 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2773 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2776 | Divs: 1-0 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4 font-sans">
+Line 2778 | Divs: 0-0 (Net: 2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: ⚙️ {language === 'fr' ? "Contrôles Rapides" : "Quick Operations"}
+Line 2782 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-2">
+Line 2783 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <label className="text-[10px] font-black uppercase tracking-wider text-stone-405">{language === 'fr' ? "État du Magasin" : "Store Status"}</label>
+Line 2784 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-150">
+Line 2785 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex items-center gap-2">
+Line 2786 | Divs: 0-0 (Net: 5) | Braces: 2-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <span className={`w-2.5 h-2.5 rounded-full ${settings.storeStatus === 'Open' ? 'bg-emerald-600 animate-pulse' : 'bg-rose-500'}`} />
+Line 2788 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: {settings.storeStatus === 'Open' ? (language === 'fr' ? 'Actuellement Ouvert' : 'Currently Open') : (language === 'fr' ? 'Actuellement Fermé' : 'Currently Closed')}
+Line 2790 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2791 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex gap-1.5">
+Line 2794 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2795 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, storeStatus: 'Open' as const };
+Line 2796 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2797 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2798 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2799 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 0-0 (Net: 2) | Content: className={`px-2 py-1 rounded text-[9px] font-bold uppercase cursor-pointer ${
+Line 2801 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }`}
+Line 2803 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? 'Ouvrir' : 'Open'}
+Line 2807 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2808 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, storeStatus: 'Closed' as const };
+Line 2809 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2810 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2811 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2812 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 0-0 (Net: 2) | Content: className={`px-2 py-1 rounded text-[9px] font-bold uppercase cursor-pointer ${
+Line 2814 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }`}
+Line 2816 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? 'Fermer' : 'Close'}
+Line 2818 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2819 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2820 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2823 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-2 border-t border-stone-100 pt-3">
+Line 2824 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <label className="text-[10px] font-black uppercase tracking-wider text-stone-400">{language === 'fr' ? "Rabais Global" : "Storewide Sale"}</label>
+Line 2825 | Divs: 1-0 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-stone-50 p-2.5 rounded-xl border border-stone-150 space-y-2">
+Line 2827 | Divs: 0-0 (Net: 4) | Braces: 2-2 (Net: 2) | Parens: 3-3 (Net: 2) | Content: {discountMultiplier === 1.0 ? (language === 'fr' ? "Prix régulier" : "Regular pricing") : `Active discount: -${Math.round((1 - discountMultiplier)*100)}%`}
+Line 2829 | Divs: 1-0 (Net: 5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-3 gap-1.5">
+Line 2832 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2833 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, discountMultiplier: 1.0 };
+Line 2834 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2835 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2836 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2843 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2844 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, discountMultiplier: 0.9 };
+Line 2845 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2846 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2847 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2854 | Divs: 0-0 (Net: 5) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 2855 | Divs: 0-0 (Net: 5) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, discountMultiplier: 0.8 };
+Line 2856 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2857 | Divs: 0-0 (Net: 5) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2858 | Divs: 0-0 (Net: 5) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2863 | Divs: 0-1 (Net: 4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2864 | Divs: 0-1 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2865 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2868 | Divs: 1-0 (Net: 3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-2 border-t border-stone-100 pt-3">
+Line 2869 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <label className="text-[10px] font-black uppercase tracking-wider text-stone-400">{language === 'fr' ? "Défilé d'Actualités" : "News Ticker Message"}</label>
+Line 2872 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={settings.featuredMessage}
+Line 2873 | Divs: 0-0 (Net: 3) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onChange={(e) => {
+Line 2874 | Divs: 0-0 (Net: 3) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: const s = { ...settings, featuredMessage: e.target.value };
+Line 2875 | Divs: 0-0 (Net: 3) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: setSettings(s);
+Line 2876 | Divs: 0-0 (Net: 3) | Braces: 0-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: saveSettings(s);
+Line 2877 | Divs: 0-0 (Net: 3) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 2880 | Divs: 0-1 (Net: 2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2882 | Divs: 0-1 (Net: 1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2884 | Divs: 0-1 (Net: 0) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2886 | Divs: 0-1 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2888 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2889 | Divs: 0-0 (Net:-2) | Braces: 0-1 (Net: 1) | Parens: 0-1 (Net: 1) | Content: )}
+Line 2891 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2892 | Divs: 0-1 (Net:-4) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2894 | Divs: 0-1 (Net:-5) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2895 | Divs: 0-1 (Net:-6) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2896 | Divs: 0-0 (Net:-6) | Braces: 0-1 (Net: 0) | Parens: 0-1 (Net: 0) | Content: )}
+Line 2898 | Divs: 0-0 (Net:-6) | Braces: 1-0 (Net: 1) | Parens: 1-0 (Net: 1) | Content: {susieActiveTab === 'emails' && (
+Line 2899 | Divs: 1-0 (Net:-5) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div className="space-y-6 animate-fade-in font-sans" id="susie-emails-module">
+Line 2902 | Divs: 1-0 (Net:-4) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div className="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-6">
+Line 2903 | Divs: 1-0 (Net:-3) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-stone-150 pb-4">
+Line 2904 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div>
+Line 2907 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 1-1 (Net: 1) | Content: <span>{language === 'fr' ? 'Messagerie Outbox (Relais SMTP)' : 'SMTP Outbox Messaging Hub'}</span>
+Line 2910 | Divs: 0-0 (Net:-2) | Braces: 1-0 (Net: 2) | Parens: 0-0 (Net: 1) | Content: {language === 'fr'
+Line 2912 | Divs: 0-0 (Net:-2) | Braces: 0-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: : 'Real-time outbox tracking and transactional SMTP dispatch logs.'}
+Line 2914 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2916 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+Line 2917 | Divs: 1-0 (Net:-1) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div className="relative flex-grow sm:flex-grow-0 min-w-[220px]">
+Line 2921 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: placeholder={language === 'fr' ? 'Rechercher destinataire...' : 'Search recipient...'}
+Line 2922 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: value={emailSearch}
+Line 2923 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 1) | Parens: 2-2 (Net: 1) | Content: onChange={(e) => setEmailSearch(e.target.value)}
+Line 2926 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2929 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: value={emailTypeFilter}
+Line 2930 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 2-2 (Net: 1) | Content: onChange={(e: any) => setEmailTypeFilter(e.target.value)}
+Line 2933 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <option value="all">{language === 'fr' ? 'Tous les types' : 'All types'}</option>
+Line 2934 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <option value="welcome">{language === 'fr' ? 'Bienvenue' : 'Welcome'}</option>
+Line 2935 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <option value="receipt">{language === 'fr' ? 'Reçus' : 'Receipts'}</option>
+Line 2936 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <option value="order_ready">{language === 'fr' ? 'Prêt cueillette' : 'Order Ready'}</option>
+Line 2937 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <option value="custom">{language === 'fr' ? 'Custom' : 'Custom'}</option>
+Line 2942 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 2-2 (Net: 1) | Content: onClick={() => setComposeOpen(true)}
+Line 2946 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <span>{language === 'fr' ? 'Composer' : 'Compose'}</span>
+Line 2948 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2949 | Divs: 0-1 (Net:-4) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 2952 | Divs: 0-0 (Net:-4) | Braces: 1-0 (Net: 2) | Parens: 1-0 (Net: 2) | Content: {emails.length === 0 ? (
+Line 2953 | Divs: 1-0 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="border border-dashed border-stone-200 rounded-2.5xl p-12 text-center text-stone-450 italic text-xs bg-stone-50/50">
+Line 2954 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? "Aucun courriel n'est enregistré dans l'Outbox." : "No emails logged in outbox."}
+Line 2955 | Divs: 0-1 (Net:-4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 2956 | Divs: 0-0 (Net:-4) | Braces: 0-0 (Net: 2) | Parens: 1-1 (Net: 2) | Content: ) : (
+Line 2957 | Divs: 1-0 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="overflow-x-auto max-h-[460px]">
+Line 2969 | Divs: 0-0 (Net:-3) | Braces: 1-0 (Net: 3) | Parens: 0-0 (Net: 2) | Content: {emails
+Line 2970 | Divs: 0-0 (Net:-3) | Braces: 1-0 (Net: 4) | Parens: 1-0 (Net: 3) | Content: .filter(m => {
+Line 2971 | Divs: 0-0 (Net:-3) | Braces: 0-0 (Net: 4) | Parens: 4-4 (Net: 3) | Content: const matchQ = m.recipient.toLowerCase().includes(emailSearch.toLowerCase().trim());
+Line 2974 | Divs: 0-0 (Net:-3) | Braces: 0-1 (Net: 3) | Parens: 0-1 (Net: 2) | Content: })
+Line 2975 | Divs: 0-0 (Net:-3) | Braces: 0-0 (Net: 3) | Parens: 2-0 (Net: 4) | Content: .map(m => (
+Line 2976 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <tr key={m.id} className="hover:bg-stone-50/40">
+Line 2978 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <span className="font-bold text-stone-900 block">{m.recipientName}</span>
+Line 2979 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <span className="text-[10px] text-stone-400 font-mono">{m.recipient}</span>
+Line 2981 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <td className="p-3 text-stone-850 font-bold max-w-xs truncate">{m.subject}</td>
+Line 2982 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <td className="p-3 text-stone-500 font-mono">{m.sentAt}</td>
+Line 2985 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: {m.type}
+Line 2989 | Divs: 0-0 (Net:-3) | Braces: 2-0 (Net: 5) | Parens: 0-0 (Net: 4) | Content: <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${
+Line 2991 | Divs: 0-0 (Net:-3) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: }`}>
+Line 2992 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 3) | Parens: 1-1 (Net: 4) | Content: {m.status === 'sent' ? (language === 'fr' ? 'Envoyé' : 'Sent') : 'Pending'}
+Line 2996 | Divs: 0-0 (Net:-3) | Braces: 0-1 (Net: 2) | Parens: 0-2 (Net: 2) | Content: ))}
+Line 2999 | Divs: 0-1 (Net:-4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3000 | Divs: 0-0 (Net:-4) | Braces: 0-1 (Net: 1) | Parens: 0-1 (Net: 1) | Content: )}
+Line 3002 | Divs: 0-1 (Net:-5) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 3005 | Divs: 0-0 (Net:-5) | Braces: 1-0 (Net: 2) | Parens: 1-0 (Net: 2) | Content: {composeOpen && (
+Line 3006 | Divs: 1-0 (Net:-4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+Line 3007 | Divs: 1-0 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl relative border border-stone-200 space-y-5 animate-in fade-in zoom-in duration-200 text-left">
+Line 3009 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex justify-between items-start border-b border-stone-100 pb-3">
+Line 3010 | Divs: 1-0 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 3012 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: ✉️ {language === 'fr' ? 'Nouveau Message SMTP' : 'Compose SMTP Email'}
+Line 3015 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: {language === 'fr' ? 'Envoyé via susie@marchedufermier.ca' : 'From: susie@marchedufermier.ca'}
+Line 3017 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3020 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onClick={() => setComposeOpen(false)}
+Line 3025 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3028 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="space-y-1">
+Line 3029 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <span className="text-[9px] font-black uppercase text-stone-450 tracking-wider block">{language === 'fr' ? 'Gabarits transactionnels' : 'Quick Fill Templates'}</span>
+Line 3030 | Divs: 1-0 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex flex-wrap gap-2 pt-1">
+Line 3033 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onClick={() => applyEmailTemplate('welcome')}
+Line 3036 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: 🎉 {language === 'fr' ? 'Bienvenue' : 'Welcome'}
+Line 3040 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onClick={() => applyEmailTemplate('receipt')}
+Line 3043 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: 🧾 {language === 'fr' ? 'Reçu Caisse' : 'POS Receipt'}
+Line 3047 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onClick={() => applyEmailTemplate('order_ready')}
+Line 3050 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: 📦 {language === 'fr' ? 'Prêt Cueillette' : 'Order Ready'}
+Line 3052 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3053 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3056 | Divs: 0-0 (Net:-3) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <form onSubmit={handleSendEmail} className="space-y-3.5 text-xs">
+Line 3057 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="grid grid-cols-2 gap-3">
+Line 3058 | Divs: 1-0 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 3059 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 1-1 (Net: 2) | Content: <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">{language === 'fr' ? 'Destinataire (Email)' : 'Recipient Email'}</label>
+Line 3064 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={composeRecipient}
+Line 3065 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setComposeRecipient(e.target.value)}
+Line 3068 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3069 | Divs: 1-0 (Net:-1) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 3070 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">{language === 'fr' ? 'Nom du client' : 'Client Name'}</label>
+Line 3074 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={composeRecipientName}
+Line 3075 | Divs: 0-0 (Net:-1) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setComposeRecipientName(e.target.value)}
+Line 3078 | Divs: 0-1 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3079 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3081 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 3082 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">{language === 'fr' ? 'Sujet du courriel' : 'Email Subject'}</label>
+Line 3087 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={composeSubject}
+Line 3088 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setComposeSubject(e.target.value)}
+Line 3091 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3093 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div>
+Line 3094 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-wider mb-1">{language === 'fr' ? 'Corps du message' : 'Message Body'}</label>
+Line 3096 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: rows={5}
+Line 3099 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: value={composeBody}
+Line 3100 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 2-2 (Net: 2) | Content: onChange={(e) => setComposeBody(e.target.value)}
+Line 3103 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3105 | Divs: 1-0 (Net:-2) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="flex flex-col sm:flex-row gap-2 pt-2">
+Line 3109 | Divs: 0-0 (Net:-2) | Braces: 2-0 (Net: 4) | Parens: 1-1 (Net: 2) | Content: onClick={() => {
+Line 3110 | Divs: 0-0 (Net:-2) | Braces: 1-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: if (!composeRecipient) {
+Line 3111 | Divs: 0-0 (Net:-2) | Braces: 0-0 (Net: 5) | Parens: 1-1 (Net: 2) | Content: alert(language === 'fr' ? 'Destinataire requis.' : 'Recipient required.');
+Line 3113 | Divs: 0-0 (Net:-2) | Braces: 0-1 (Net: 4) | Parens: 0-0 (Net: 2) | Content: }
+Line 3114 | Divs: 0-0 (Net:-2) | Braces: 3-3 (Net: 4) | Parens: 3-3 (Net: 2) | Content: window.open(`mailto:${composeRecipient}?subject=${encodeURIComponent(composeSubject)}&body=${encodeURIComponent(composeBody)}`, '_blank');
+Line 3115 | Divs: 0-0 (Net:-2) | Braces: 0-2 (Net: 2) | Parens: 0-0 (Net: 2) | Content: }}
+Line 3118 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: 💻 {language === 'fr' ? 'Via Client Local' : 'Via Local Client'}
+Line 3124 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 2) | Parens: 0-0 (Net: 2) | Content: disabled={isSendingEmail}
+Line 3127 | Divs: 0-0 (Net:-2) | Braces: 1-0 (Net: 3) | Parens: 1-0 (Net: 3) | Content: {isSendingEmail ? (
+Line 3130 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 3) | Content: <span>{language === 'fr' ? 'Envoi...' : 'Sending...'}</span>
+Line 3132 | Divs: 0-0 (Net:-2) | Braces: 0-0 (Net: 3) | Parens: 1-1 (Net: 3) | Content: ) : (
+Line 3135 | Divs: 0-0 (Net:-2) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 3) | Content: <span>{language === 'fr' ? 'Relais SMTP Direct' : 'Direct SMTP Relay'}</span>
+Line 3137 | Divs: 0-0 (Net:-2) | Braces: 0-1 (Net: 2) | Parens: 0-1 (Net: 2) | Content: )}
+Line 3139 | Divs: 0-1 (Net:-3) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3141 | Divs: 0-1 (Net:-4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3142 | Divs: 0-1 (Net:-5) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: </div>
+Line 3143 | Divs: 0-0 (Net:-5) | Braces: 0-1 (Net: 1) | Parens: 0-1 (Net: 1) | Content: )}
+Line 3145 | Divs: 0-1 (Net:-6) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 3146 | Divs: 0-0 (Net:-6) | Braces: 0-1 (Net: 0) | Parens: 0-1 (Net: 0) | Content: )}
+Line 3148 | Divs: 0-0 (Net:-6) | Braces: 1-0 (Net: 1) | Parens: 1-0 (Net: 1) | Content: {susieActiveTab === 'orders' && (
+Line 3149 | Divs: 0-0 (Net:-6) | Braces: 0-0 (Net: 1) | Parens: 1-1 (Net: 1) | Content: /* 1. Client Orders Board (Fulfillment log) */
+Line 3150 | Divs: 1-0 (Net:-5) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Line 3151 | Divs: 1-0 (Net:-4) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: <div>
+Line 3154 | Divs: 0-0 (Net:-4) | Braces: 1-1 (Net: 1) | Parens: 1-1 (Net: 1) | Content: <span>Tableau des Commandes Client ({orders.length})</span>
+Line 3157 | Divs: 0-1 (Net:-5) | Braces: 0-0 (Net: 1) | Parens: 0-0 (Net: 1) | Content: </div>
+Line 3159 | Divs: 0-0 (Net:-5) | Braces: 1-0 (Net: 2) | Parens: 1-0 (Net: 2) | Content: {orders.length === 0 ? (
+Line 3163 | Divs: 0-0 (Net:-5) | Braces: 0-0 (Net: 2) | Parens: 1-1 (Net: 2) | Content: ) : (
+Line 3164 | Divs: 1-0 (Net:-4) | Braces: 0-0 (Net: 2) | Parens: 0-0 (Net: 2) | Content: <div className="overflow-x-auto">
+Line 3177 | Divs: 0-0 (Net:-4) | Braces: 1-0 (Net: 3) | Parens: 2-0 (Net: 4) | Content: {orders.map(or => (
+Line 3178 | Divs: 0-0 (Net:-4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <tr key={or.id} className="hover:bg-stone-50">
+Line 3179 | Divs: 0-0 (Net:-4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <td className="py-3 px-2 font-mono text-[10px] text-stone-500">{or.id}</td>
+Line 3181 | Divs: 1-1 (Net:-4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div>{or.clientName}</div>
+Line 3182 | Divs: 1-1 (Net:-4) | Braces: 1-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: <div className="text-[10px] text-stone-400 font-mono">{or.clientEmail}</div>
+Line 3185 | Divs: 0-0 (Net:-4) | Braces: 1-0 (Net: 4) | Parens: 3-1 (Net: 6) | Content: {or.items.map((it, idx) => (
+Line 3186 | Divs: 1-0 (Net:-3) | Braces: 1-1 (Net: 4) | Parens: 0-0 (Net: 6) | Content: <div key={idx} className="text-[11px] text-stone-600">
+Line 3187 | Divs: 0-0 (Net:-3) | Braces: 2-2 (Net: 4) | Parens: 0-0 (Net: 6) | Content: {it.productName} <b>x{it.quantity}</b>
+Line 3188 | Divs: 0-1 (Net:-4) | Braces: 0-0 (Net: 4) | Parens: 0-0 (Net: 6) | Content: </div>
+Line 3189 | Divs: 0-0 (Net:-4) | Braces: 0-1 (Net: 3) | Parens: 0-2 (Net: 4) | Content: ))}
+Line 3191 | Divs: 0-0 (Net:-4) | Braces: 1-1 (Net: 3) | Parens: 1-1 (Net: 4) | Content: <td className="py-3 px-2 font-mono font-bold text-stone-800">${or.total.toFixed(2)}</td>
+Line 3193 | Divs: 0-0 (Net:-4) | Braces: 2-0 (Net: 5) | Parens: 0-0 (Net: 4) | Content: <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+Line 3197 | Divs: 0-0 (Net:-4) | Braces: 0-2 (Net: 3) | Parens: 0-0 (Net: 4) | Content: }`}>
+Line 3198 | Divs: 0-0 (Net:-4) | Braces: 1-0 (Net: 4) | Parens: 0-0 (Net: 4) | Content: {or.status === 'pending' ? 'Attente' :
+Line 3200 | Divs: 0-0 (Net:-4) | Braces: 0-1 (Net: 3) | Parens: 0-0 (Net: 4) | Content: or.status === 'ready' ? 'Prêt cueillette' : 'Livrée ✓'}

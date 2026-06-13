@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Product, Order, Employee, ShiftLog, AdminSettings, ClientProfile, CartItem } from './types';
-import { getDB } from './utils/db';
+import { getDB, fetchFromFirebase } from './utils/db';
 
 // Individual layouts
 import Header from './components/Header';
@@ -23,6 +23,12 @@ export default function App() {
       ? window.location.pathname + window.location.hash + window.location.search 
       : '/'
   );
+
+  // Firebase Live Sync Initialization
+  useEffect(() => {
+    fetchFromFirebase();
+  }, []);
+
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

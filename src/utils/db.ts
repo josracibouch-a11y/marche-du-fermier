@@ -1,3 +1,6 @@
+import { doc, setDoc, getDoc } from 'firebase/firestore';
+import { db } from './firebase';
+
 import { Product, Order, Employee, ShiftLog, AdminSettings, ClientProfile, Receipt } from '../types';
 
 const INITIAL_PRODUCTS: Product[] = [
@@ -242,6 +245,7 @@ export const getClients = (): ClientProfile[] => {
 
 // Saves all registered client profiles
 export const saveClients = (clients: ClientProfile[]) => {
+    syncToFirebase('clients', clients);
   if (typeof window !== 'undefined') {
     localStorage.setItem('marche_clients', JSON.stringify(clients));
   }
@@ -311,8 +315,39 @@ export const getReceipts = (): Receipt[] => {
 };
 
 export const saveReceipts = (receipts: Receipt[]) => {
+    syncToFirebase('receipts', receipts);
   if (typeof window !== 'undefined') {
     localStorage.setItem('marche_receipts', JSON.stringify(receipts));
+  }
+};
+
+
+export const syncToFirebase = async (collectionName: string, data: any) => {
+  try {
+    await setDoc(doc(db, 'marche-du-fermier-data', collectionName), { data });
+    console.log('Successfully synced ' + collectionName + ' to Firebase!');
+  } catch (error) {
+    console.error('Failed to sync ' + collectionName + ' to Firebase:', error);
+  }
+};
+
+export const fetchFromFirebase = async () => {
+  const collections = ['products', 'orders', 'employees', 'shifts', 'settings', 'clients', 'receipts', 'expenses', 'vendors', 'app_secrets', 'recipes', 'cooperative_events', 'emails'];
+  
+  for (const coll of collections) {
+    try {
+      const snap = await getDoc(doc(db, 'marche-du-fermier-data', coll));
+      if (snap.exists()) {
+        const data = snap.data().data;
+        const localKey = 'marche_' + coll;
+        localStorage.setItem(localKey, typeof data === 'string' ? data : JSON.stringify(data));
+      }
+    } catch (e) {
+      console.error('Failed fetching ' + coll + ' from Firebase:', e);
+    }
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new StorageEvent('storage', { key: 'marche_products' }));
   }
 };
 
@@ -447,6 +482,7 @@ export const saveSettings = (settings: AdminSettings) => {
 
 export const saveClient = (client: ClientProfile) => {
   localStorage.setItem('marche_client', JSON.stringify(client));
+    syncToFirebase('products', products);
   if (typeof window !== 'undefined') {
     const allClients = getClients();
     const idx = allClients.findIndex(c => c.id === client.id);

@@ -1,0 +1,32 @@
+Diff Line 964: -              {susieActiveTab === 'controls' && (
+Preceding:
+  959: -                  <span>{language === 'fr' ? 'Déconnexion' : 'Log Out'}</span>
+  960: -                </button>
+  961: -
+  962: -              </div>
+  963: -
+========================================
+Diff Line 1315: -              {susieActiveTab === 'orders' && (
+Preceding:
+  1310: +                                </div>
+  1311: +                              </div>
+  1312: +                            ))}
+  1313: +                          </div>
+  1314: 
+========================================
+Diff Line 1459: -              {susieActiveTab === 'inventory' && (
+Preceding:
+  1454: -                  </div>
+  1455: -                )}
+  1456: -              </div>
+  1457: -              )}
+  1458: -
+========================================
+Diff Line 1952: -              {susieActiveTab === 'clients' && (
+Preceding:
+  1947: +                                    return cells;
+  1948: +                                  })()}
+  1949: +                                </div>
+  1950: +                              </div>
+  1951: 
+========================================

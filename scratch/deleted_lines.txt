@@ -1,0 +1,100 @@
+Diff Line 1952: -              {susieActiveTab === 'clients' && (
+Diff Line 1953: -              /* 2.5 DATABASE TABLE: MILLIONS OF USERS ISOLATION PANEL */
+Diff Line 1954: -              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-4">
+Diff Line 1955: -                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-stone-100 pb-4">
+Diff Line 3664: -                                      {/* Indicator status light badge */}
+Diff Line 3665: -                                      <td className="p-4 text-center">
+Diff Line 3666: -                                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wide inline-block ${statusBadge}`}>
+Diff Line 3667: -                                          {statusLabel}
+Diff Line 3668: -                                        </span>
+Diff Line 3669: -                                      </td>
+Diff Line 4069: -                                      {/* Inline Actions */}
+Diff Line 4070: -                                      <td className="p-4 text-center">
+Diff Line 4071: -                                        {isEditing ? (
+Diff Line 4072: -                                          <button
+Diff Line 4073: -                                            type="button"
+Diff Line 4074: -                                            onClick={() => {
+Diff Line 4075: -                                              const finalCost = parseFloat(manualCostInput[p.id]) !== undefined && !isNaN(parseFloat(manualCostInput[p.id]))
+Diff Line 4076: -                                                ? parseFloat(manualCostInput[p.id])
+Diff Line 4077: -                                                : cost;
+Diff Line 4078: -                                              const finalRetail = parseFloat(manualRetailInput[p.id]) !== undefined && !isNaN(parseFloat(manualRetailInput[p.id]))
+Diff Line 4079: -                                                ? parseFloat(manualRetailInput[p.id])
+Diff Line 4080: -                                                : p.price;
+Diff Line 4119: -                                              // Update direct matching product element
+Diff Line 4120: -                                              const updated = products.map(item => {
+Diff Line 4121: -                                                if (item.id === p.id) {
+Diff Line 4122: -                                                  const previousHistory = item.priceHistory || [];
+Diff Line 4123: -                                                  return {
+Diff Line 4124: -                                                    ...item,
+Diff Line 4125: -                                                    costPrice: finalCost,
+Diff Line 4126: -                                                    price: finalRetail,
+Diff Line 4127: -                                                    priceHistory: [
+Diff Line 4128: -                                                      ...previousHistory,
+Diff Line 4129: -                                                      {
+Diff Line 4130: -                                                        date: new Date().toISOString().split('T')[0],
+Diff Line 4131: -                                                        costPrice: finalCost,
+Diff Line 4132: -                                                        retailPrice: finalRetail,
+Diff Line 4133: -                                                        source: language === 'fr' ? 'Mise à jour manuelle' : 'Manual overwrite'
+Diff Line 4134: -                                                      }
+Diff Line 4135: -                                                    ]
+Diff Line 4136: -                                                  };
+Diff Line 4137: -                                                }
+Diff Line 4138: -                                                return item;
+Diff Line 4139: -                                              });
+Diff Line 4152: -                                              setProducts(updated);
+Diff Line 4153: -                                              saveProducts(updated);
+Diff Line 4154: -                                              setEditingPricingId(null);
+Diff Line 4155: -                                              setAlertBanner({
+Diff Line 4156: -                                                type: 'success',
+Diff Line 4157: -                                                message: language === 'fr'
+Diff Line 4158: -                                                  ? `✓ Prix pour ${p.nameFr} sauvegardés !`
+Diff Line 4159: -                                                  : `✓ Pricing for ${p.nameEn} overwrite parameters processed successfully.`
+Diff Line 4160: -                                              });
+Diff Line 4161: -                                            }}
+Diff Line 4162: -                                            className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-sans text-[11px] font-bold cursor-pointer"
+Diff Line 4163: -                                          >
+Diff Line 4164: -                                            Enregistrer ✓
+Diff Line 4165: -                                          </button>
+Diff Line 4166: -                                        ) : (
+Diff Line 4236: -                                              setEditingPricingId(p.id);
+Diff Line 4237: -                                              setManualCostInput({ ...manualCostInput, [p.id]: String(cost) });
+Diff Line 4238: -                                              setManualRetailInput({ ...manualRetailInput, [p.id]: String(p.price) });
+Diff Line 4249: -                                            className="px-2.5 py-1 text-stone-600 hover:text-stone-900 hover:bg-stone-100 rounded text-[11px] font-black uppercase tracking-wider font-sans cursor-pointer"
+Diff Line 4253: -                                            {language === 'fr' ? 'Modifier' : 'Edit'}
+Diff Line 4256: -                                        )}
+Diff Line 4257: -                                      </td>
+Diff Line 4258: -                                    </tr>
+Diff Line 4259: -
+Diff Line 4260: -                                    {/* Dated organizational adjustments fluctuations log row */}
+Diff Line 4261: -                                    {p.priceHistory && p.priceHistory.length > 0 && (
+Diff Line 4262: -                                      <tr className="bg-stone-50/20">
+Diff Line 4263: -                                        <td colSpan={7} className="p-3 pl-8 pb-4">
+Diff Line 4264: -                                          <div className="bg-white rounded-2xl border border-stone-150 p-4 space-y-2 max-w-4xl">
+Diff Line 4265: -                                            <p className="text-[10px] font-black uppercase text-stone-400 tracking-wider flex items-center gap-1">
+Diff Line 4266: -                                              <span>📈</span>
+Diff Line 4267: -                                              <span>{language === 'fr' ? 'Fluctuations Historiques des prix d\'acquisition' : 'Historic wholesale fluctuations tracking'}</span>
+Diff Line 4268: -                                            </p>
+Diff Line 4269: -                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+Diff Line 4270: -                                              {p.priceHistory.map((hist, hIdx) => (
+Diff Line 4271: -                                                <div key={hIdx} className="bg-stone-50 hover:bg-stone-100 rounded-xl p-3 border border-stone-200 flex justify-between items-center text-xs">
+Diff Line 4272: -                                                  <div className="space-y-0.5">
+Diff Line 4273: -                                                    <p className="font-mono text-stone-900 font-bold flex items-center gap-1">
+Diff Line 4274: -                                                      <span className="text-[10px]">🗓️</span> {hist.date}
+Diff Line 4275: -                                                    </p>
+Diff Line 4276: -                                                    <p className="text-[10px] text-stone-500 font-medium">Source: {hist.source}</p>
+Diff Line 4277: -                                                  </div>
+Diff Line 4278: -                                                  <div className="text-right">
+Diff Line 4279: -                                                    <p className="font-mono text-emerald-800 font-extrabold text-[11px]">Vente: ${hist.retailPrice?.toFixed(2) || '-'}</p>
+Diff Line 4280: -                                                    <p className="font-mono text-rose-700 font-bold text-[10px]">Coût: ${hist.costPrice?.toFixed(2) || '-'}</p>
+Diff Line 4281: -                                                  </div>
+Diff Line 4282: -                                                </div>
+Diff Line 4283: -                                              ))}
+Diff Line 4284: -                                            </div>
+Diff Line 4285: -                                          </div>
+Diff Line 4288: -                                    )}
+Diff Line 4289: -                                  </React.Fragment>
+Diff Line 4290: -                                );
+Diff Line 4291: -                              })}
+Diff Line 4292: -                            </tbody>
+Diff Line 4293: -                          </table>
+Diff Line 4301: -                      </div>
