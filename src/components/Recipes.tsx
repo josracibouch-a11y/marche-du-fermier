@@ -40,8 +40,10 @@ export default function Recipes({
   const [sharePrepTime, setSharePrepTime] = useState('20');
   const [shareCookTime, setShareCookTime] = useState('30');
   const [shareServings, setShareServings] = useState('4');
-  const [shareIngredients, setShareIngredients] = useState('');
+  const [shareIngredientsList, setShareIngredientsList] = useState([{ name: '', amount: '', unit: '' }]);
   const [shareInstructions, setShareInstructions] = useState('');
+  const [shareCookingInstructions, setShareCookingInstructions] = useState('');
+  const [shareImageInput, setShareImageInput] = useState('');
   const [shareLinkedProductIds, setShareLinkedProductIds] = useState<string[]>([]);
 
   // Automatically pre-fill author name if user is logged in
@@ -129,19 +131,26 @@ export default function Recipes({
       return;
     }
 
-    const ingList = shareIngredients.split('\n').map(i => i.trim()).filter(Boolean);
+    const ingList = shareIngredientsList
+      .filter(i => i.name.trim() !== '')
+      .map(i => `${i.amount} ${i.unit} ${i.name}`.trim());
+      
     const instList = shareInstructions.split('\n').map(i => i.trim()).filter(Boolean);
+    const cookList = shareCookingInstructions.split('\n').map(i => i.trim()).filter(Boolean);
+    const combinedInstructions = [...instList, ...cookList];
 
-    // Pick default image based on category
-    let image = 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=600';
-    if (shareCategory === 'Dessert') {
-      image = 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=600';
-    } else if (shareCategory === 'Déjeuner') {
-      image = 'https://images.unsplash.com/photo-1496042300028-e8f1707d4b1a?auto=format&fit=crop&q=80&w=600';
-    } else if (shareCategory === 'Salade') {
-      image = 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=600';
-    } else if (shareCategory === 'Repas') {
-      image = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600';
+    // Pick default image based on category if no image provided
+    let image = shareImageInput.trim() || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=600';
+    if (!shareImageInput.trim()) {
+      if (shareCategory === 'Dessert') {
+        image = 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=600';
+      } else if (shareCategory === 'Déjeuner') {
+        image = 'https://images.unsplash.com/photo-1496042300028-e8f1707d4b1a?auto=format&fit=crop&q=80&w=600';
+      } else if (shareCategory === 'Salade') {
+        image = 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=600';
+      } else if (shareCategory === 'Repas') {
+        image = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600';
+      }
     }
 
     const newRecipe: Recipe = {
@@ -153,7 +162,7 @@ export default function Recipes({
       cookTime: Number(shareCookTime) || 20,
       servings: Number(shareServings) || 4,
       ingredients: ingList,
-      instructions: instList,
+      instructions: combinedInstructions,
       linkedProductIds: shareLinkedProductIds,
       likes: 0,
       imageUrl: image,
@@ -167,8 +176,10 @@ export default function Recipes({
     // Reset Form
     setShareTitle('');
     if (!isClientLoggedIn) setShareAuthor('');
-    setShareIngredients('');
+    setShareIngredientsList([{ name: '', amount: '', unit: '' }]);
     setShareInstructions('');
+    setShareCookingInstructions('');
+    setShareImageInput('');
     setShareLinkedProductIds([]);
     setShowShareModal(false);
 
@@ -548,12 +559,25 @@ export default function Recipes({
                     <input
                       type="text"
                       required
-                      placeholder="Ex: Joseph Bouchard"
+                      placeholder=""
                       value={shareAuthor}
                       onChange={(e) => setShareAuthor(e.target.value)}
                       className="w-full px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-800 focus:outline-none focus:ring-1 focus:ring-brand-green-700"
                     />
                   </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-widest">
+                    {language === 'fr' ? "Photo de la recette (URL - Optionnel)" : "Recipe Photo (URL - Optional)"}
+                  </label>
+                  <input
+                    type="url"
+                    placeholder="https://..."
+                    value={shareImageInput}
+                    onChange={(e) => setShareImageInput(e.target.value)}
+                    className="w-full px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-800 focus:outline-none focus:ring-1 focus:ring-brand-green-700"
+                  />
                 </div>
 
                 {/* Details grid */}
@@ -610,40 +634,108 @@ export default function Recipes({
                   </div>
                 </div>
 
-                {/* Ingredients Textarea */}
-                <div className="space-y-1">
-                  <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-widest">
-                    {language === 'fr' ? "Ingrédients * (Un par ligne)" : "Ingredients * (One per line)"}
-                  </label>
-                  <textarea
-                    required
-                    rows={4}
-                    placeholder={
-                      language === 'fr' 
-                        ? "Ex:\n300g de fraises de serre locales\n1 cuillère de sucre\n200g de pâte"
-                        : "Ex:\n300g local strawberries\n1 tbsp sugar\n200g pastry"
-                    }
-                    value={shareIngredients}
-                    onChange={(e) => setShareIngredients(e.target.value)}
-                    className="w-full px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-850 focus:outline-none focus:ring-1 focus:ring-brand-green-700 font-sans"
-                  />
+                {/* Dynamic Ingredients List */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-widest">
+                      {language === 'fr' ? "Ingrédients *" : "Ingredients *"}
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setShareIngredientsList([...shareIngredientsList, { name: '', amount: '', unit: '' }])}
+                      className="text-[10px] font-bold text-brand-green-700 hover:text-brand-green-800 uppercase flex items-center gap-1"
+                    >
+                      <Plus className="w-3 h-3" /> {language === 'fr' ? 'Ajouter' : 'Add'}
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {shareIngredientsList.map((ing, idx) => (
+                      <div key={idx} className="flex gap-2 items-center">
+                        <input
+                          type="text"
+                          placeholder={language === 'fr' ? "Ingrédient (ex: Farine)" : "Ingredient (ex: Flour)"}
+                          value={ing.name}
+                          required
+                          onChange={(e) => {
+                            const newList = [...shareIngredientsList];
+                            newList[idx].name = e.target.value;
+                            setShareIngredientsList(newList);
+                          }}
+                          className="flex-grow px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-850 focus:outline-none focus:ring-1 focus:ring-brand-green-700 font-sans"
+                        />
+                        <input
+                          type="text"
+                          placeholder={language === 'fr' ? "Qté (ex: 2)" : "Qty (ex: 2)"}
+                          value={ing.amount}
+                          onChange={(e) => {
+                            const newList = [...shareIngredientsList];
+                            newList[idx].amount = e.target.value;
+                            setShareIngredientsList(newList);
+                          }}
+                          className="w-24 px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-850 focus:outline-none focus:ring-1 focus:ring-brand-green-700 font-sans"
+                        />
+                        <input
+                          type="text"
+                          placeholder={language === 'fr' ? "Unité (ex: tasses)" : "Unit (ex: cups)"}
+                          value={ing.unit}
+                          onChange={(e) => {
+                            const newList = [...shareIngredientsList];
+                            newList[idx].unit = e.target.value;
+                            setShareIngredientsList(newList);
+                          }}
+                          className="w-28 px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-850 focus:outline-none focus:ring-1 focus:ring-brand-green-700 font-sans"
+                        />
+                        {shareIngredientsList.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const newList = shareIngredientsList.filter((_, i) => i !== idx);
+                              setShareIngredientsList(newList);
+                            }}
+                            className="p-2 text-rose-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Instructions Textarea */}
                 <div className="space-y-1">
                   <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-widest">
-                    {language === 'fr' ? "Instructions de préparation * (Une étape par ligne)" : "Preparation Steps * (One step per line)"}
+                    {language === 'fr' ? "Instructions de préparation *" : "Preparation Instructions *"}
                   </label>
                   <textarea
                     required
-                    rows={4}
+                    rows={3}
                     placeholder={
                       language === 'fr'
-                        ? "Ex:\nLaver les fruits fraîches.\nMélanger le tout avec du sucre.\nCuire au four pendant 20 minutes."
-                        : "Ex:\nWash the fresh berries.\nMix together with sugar.\nBake in oven for 20 minutes."
+                        ? "Ex:\nLaver les fruits fraîches.\nMélanger le tout avec du sucre."
+                        : "Ex:\nWash the fresh berries.\nMix together with sugar."
                     }
                     value={shareInstructions}
                     onChange={(e) => setShareInstructions(e.target.value)}
+                    className="w-full px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-850 focus:outline-none focus:ring-1 focus:ring-brand-green-700 font-sans"
+                  />
+                </div>
+
+                {/* How to Cook Textarea */}
+                <div className="space-y-1">
+                  <label className="block text-[10px] font-bold text-stone-400 uppercase tracking-widest">
+                    {language === 'fr' ? "Méthode de Cuisson (How to Cook) *" : "How to Cook *"}
+                  </label>
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder={
+                      language === 'fr'
+                        ? "Ex:\nCuire au four pendant 20 minutes à 350°F."
+                        : "Ex:\nBake in oven for 20 minutes at 350°F."
+                    }
+                    value={shareCookingInstructions}
+                    onChange={(e) => setShareCookingInstructions(e.target.value)}
                     className="w-full px-3 py-2 border border-stone-200 rounded-xl bg-white text-stone-850 focus:outline-none focus:ring-1 focus:ring-brand-green-700 font-sans"
                   />
                 </div>

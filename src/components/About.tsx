@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Instagram, Facebook, Sparkles, Heart, ShieldCheck, MapPin, 
-  Map, MessageSquareQuote, Users, HelpCircle, Mail, Phone, ExternalLink,
-  Camera, Upload, MessageSquare, Send, Calendar, CheckCircle2, RefreshCw
+  Instagram, Facebook, Heart, MapPin, 
+  Map, MessageSquareQuote, ExternalLink, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { translations } from '../utils/translations';
 
@@ -11,99 +10,48 @@ interface AboutProps {
   language: 'fr' | 'en';
 }
 
-interface ArchivalComment {
-  id: string;
-  author: string;
-  date: string;
-  text: string;
-}
-
 export default function About({ language }: AboutProps) {
   const t = translations[language];
 
-  // Persistent photo uploader from local device
-  const [archivalPhoto, setArchivalPhoto] = useState<string>('');
-  const [comments, setComments] = useState<ArchivalComment[]>([]);
-  const [newCommentName, setNewCommentName] = useState('');
-  const [newCommentText, setNewCommentText] = useState('');
-
-  // Initial historic comments seeding
-  const initialComments: ArchivalComment[] = [
+  const historySlides = [
     {
-      id: 'c1',
-      author: language === 'fr' ? 'Gilles Brasset (de Rouyn)' : 'Gilles Brasset (from Rouyn)',
-      date: '1991-10-14',
-      text: language === 'fr' 
-        ? "Je m'en souviens tellement bien ! C'était à l'angle Larivière et Carter. Les deux personnes sur la photo ressemblent beaucoup à M. Lafrenière et son épouse Nicole, qui étaient de fiers pionniers maraîchers de la coopérative chez nous."
-        : "I remember it so well! It was at the corner of Larivière and Carter. The two people in the photo look very much like Mr. Lafrenière and his wife Nicole, who were proud pioneering growers of our local coop."
+      id: 1,
+      image: "https://images.unsplash.com/photo-1595856467232-a5dc1120f5c1?auto=format&fit=crop&q=80&w=1200",
+      titleFr: "Nos Débuts en 1968",
+      titleEn: "Our Beginnings in 1968",
+      textFr: "Tout a commencé avec une petite charrette en bois et une passion pour les légumes cultivés avec amour. Un véritable engagement envers notre communauté.",
+      textEn: "It all started with a small wooden cart and a passion for lovingly grown vegetables. A true commitment to our community."
     },
     {
-      id: 'c2',
-      author: language === 'fr' ? 'Famille Cloutier' : 'Cloutier Family',
-      date: '1991-11-02',
-      text: language === 'fr'
-        ? "C'est magique de revoir cette façade ! Mon grand-père y livrait ses cageots de carottes colorées tous les vendredis matins. C'était un véritable rendez-vous communautaire hebdomadaire !"
-        : "It's magical to see this storefront again! My grandfather used to deliver his boxes of rainbow carrots here every Friday morning. It was a true weekly community rendezvous!"
+      id: 2,
+      image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200",
+      titleFr: "L'expansion de 1991",
+      titleEn: "The 1991 Expansion",
+      textFr: "Notre premier étalage permanent au coin de la rue. Un lieu de rencontre pour toute la communauté où les histoires se partageaient autour des paniers frais.",
+      textEn: "Our first permanent stand on the corner. A meeting place for the whole community where stories were shared around fresh baskets."
+    },
+    {
+      id: 3,
+      image: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&q=80&w=1200",
+      titleFr: "La Coopérative Aujourd'hui",
+      titleEn: "The Cooperative Today",
+      textFr: "Une coopérative florissante qui soutient plus de 15 producteurs locaux en Abitibi, tout en préservant l'authenticité de nos produits du terroir.",
+      textEn: "A thriving cooperative supporting more than 15 local growers in Abitibi, while preserving the authenticity of our local products."
     }
   ];
 
-  // Loads local storage images and community notes on client side securely
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Auto-advance slideshow
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedPhoto = localStorage.getItem('marche_archival_photo_1991');
-      if (storedPhoto) {
-        setArchivalPhoto(storedPhoto);
-      }
-      
-      const storedComments = localStorage.getItem('marche_archival_comments_1991');
-      if (storedComments) {
-        try {
-          setComments(JSON.parse(storedComments));
-        } catch (e) {
-          setComments(initialComments);
-        }
-      } else {
-        setComments(initialComments);
-      }
-    }
-  }, [language]);
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % historySlides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [historySlides.length]);
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        if (typeof reader.result === 'string') {
-          setArchivalPhoto(reader.result);
-          localStorage.setItem('marche_archival_photo_1991', reader.result);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleClearPhoto = () => {
-    setArchivalPhoto('');
-    localStorage.removeItem('marche_archival_photo_1991');
-  };
-
-  const handleAddComment = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newCommentName.trim() || !newCommentText.trim()) return;
-
-    const added: ArchivalComment = {
-      id: Date.now().toString(),
-      author: newCommentName.trim(),
-      date: new Date().toISOString().split('T')[0],
-      text: newCommentText.trim()
-    };
-
-    const updated = [...comments, added];
-    setComments(updated);
-    localStorage.setItem('marche_archival_comments_1991', JSON.stringify(updated));
-    setNewCommentName('');
-    setNewCommentText('');
-  };
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % historySlides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + historySlides.length) % historySlides.length);
   
   const socialPlates = [
     {
@@ -163,15 +111,21 @@ export default function About({ language }: AboutProps) {
         {/* Location Map visual sidebar */}
         <div className="lg:col-span-5 relative">
           <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm shadow-stone-100 space-y-6">
-            <div className="h-44 bg-gradient-to-br from-brand-green-50 to-emerald-100 rounded-2xl relative flex items-center justify-center border border-brand-green-200/40 overflow-hidden">
-              <Map className="w-16 h-16 text-emerald-700 opacity-20" />
-              
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
-                <MapPin className="w-8 h-8 text-rose-600 animate-bounce" />
-                <span className="px-3 py-1 mt-1 rounded bg-stone-900 text-[11px] font-black font-mono tracking-widest text-white shadow">
-                  ROUYN-NORANDA, QC
-                </span>
-              </div>
+            <div className="h-44 w-full rounded-2xl overflow-hidden relative shadow-inner">
+              <iframe 
+                width="100%" 
+                height="100%" 
+                frameBorder="0" 
+                scrolling="no" 
+                marginHeight={0} 
+                marginWidth={0} 
+                src="https://maps.google.com/maps?q=167%20Rue%20Gamble%20Ouest,%20Rouyn-Noranda%20QC%20J9X%202S8&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                className="absolute inset-0"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
 
             <div className="grid grid-cols-2 gap-4 text-xs font-semibold">
@@ -188,240 +142,78 @@ export default function About({ language }: AboutProps) {
         </div>
       </div>
 
-      {/* 2. Dynamic 2026 Season Baskets Section */}
-      <div className="bg-stone-50 rounded-3xl border border-stone-205 p-6 sm:p-10 space-y-8">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-brand-green-700 text-xs font-bold uppercase tracking-widest block">
-            🍓 {language === 'fr' ? "Panier Marché du Fermier" : "Farmer's Market Subscription Baskets"} 🥕
-          </span>
-          <h4 className="font-display font-extrabold text-2xl sm:text-3xl text-stone-900 tracking-tight">
-            {language === 'fr' ? "Savourez 15 semaines de fraîcheur soigneusement sélectionnée" : "Savor 15 weeks of carefully selected freshness"}
-          </h4>
-          <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-            {language === 'fr' 
-              ? "Des produits de saison, choisis avec soin pour leur goût incomparable et leur qualité exceptionnelle. Une véritable aubaine locale !"
-              : "Seasonal products, hand-picked for their incomparable taste and premium family-farm quality. A genuine local steal!"}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Family Basket visual card */}
-          <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div className="relative h-48 bg-stone-100">
-              <img 
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600" 
-                alt="Panier Famille 2026"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute top-4 left-4 bg-stone-900 text-white text-[10px] font-black tracking-widest uppercase px-2.5 py-1 rounded">
-                {language === 'fr' ? 'Panier Famille 2026' : 'Family Basket 2026'}
-              </div>
-            </div>
-            <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
-              <div className="space-y-2">
-                <div className="flex justify-between items-baseline">
-                  <h5 className="font-display font-black text-lg text-stone-900">Format Famille</h5>
-                  <span className="text-xl font-mono font-black text-brand-green-700">$399.00</span>
-                </div>
-                <p className="text-stone-500 text-xs leading-relaxed">
-                  {language === 'fr'
-                    ? "Format idéal pour les familles de 4 à 6 personnes. Savourez 15 semaines de fraîcheur maraîchère soigneusement sélectionnée d'ici."
-                    : "The ideal format for larger households of 4 to 6 people. Savor 15 uninterrupted weeks of carefully handpicked organic local freshness."}
-                </p>
-              </div>
-              <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-stone-400">
-                <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> 15 {language === 'fr' ? 'Livraisons' : 'Deliveries'}</span>
-                <span className="text-brand-green-700 font-bold">100% {language === 'fr' ? 'Garantie Fraîcheur' : 'Freshness Guarantee'}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Solo Basket visual card */}
-          <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div className="relative h-48 bg-stone-100">
-              <img 
-                src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=600" 
-                alt="Panier Solo 2026"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute top-4 left-4 bg-stone-900 text-white text-[10px] font-black tracking-widest uppercase px-2.5 py-1 rounded">
-                {language === 'fr' ? 'Panier Solo 2026' : 'Solo Basket 2026'}
-              </div>
-            </div>
-            <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
-              <div className="space-y-2">
-                <div className="flex justify-between items-baseline">
-                  <h5 className="font-display font-black text-lg text-stone-900">Format Solo / Duo</h5>
-                  <span className="text-xl font-mono font-black text-brand-green-700">$225.00</span>
-                </div>
-                <p className="text-stone-500 text-xs leading-relaxed">
-                  {language === 'fr'
-                    ? "Quantité parfaite pour 1 à 2 personnes. Savourez 15 semaines de fraîcheur locale et de saison, choisis pour leur saveur supérieure."
-                    : "The perfect quantity for single dwellers or couples. Enjoy 15 beautiful weeks of seasonal and local organic products, selected for superior taste."}
-                </p>
-              </div>
-              <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-[11px] font-mono text-stone-400">
-                <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> 15 {language === 'fr' ? 'Livraisons' : 'Deliveries'}</span>
-                <span className="text-brand-green-700 font-bold">100% {language === 'fr' ? 'Garantie Fraîcheur' : 'Freshness Guarantee'}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. The 1991 Archival Photo Mystery Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-4">
-        
-        {/* Left Column: Interactive Polaroid & Uploader */}
-        <div className="lg:col-span-6 space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 flex items-center gap-2">
-              <Camera className="w-4 h-4 text-rose-500" />
-              {language === 'fr' ? "Enquête Patrimoniale de Rouyn-Noranda" : "Rouyn-Noranda Local Heritage Mystery"}
-            </span>
-            <h4 className="font-display font-extrabold text-2xl text-stone-950 tracking-tight">
-              {language === 'fr' ? "Le Mystère de l'Étalage 1991" : "The 1991 Storefront Mystery"}
-            </h4>
-          </div>
-
-          {/* Polaroid container with persistent saved picture upload */}
-          <div className="bg-stone-150 p-4 rounded-3xl border border-stone-200 shadow-xl relative inline-block w-full">
-            <div className="bg-stone-100 rounded-lg p-3 pb-8 space-y-4 border border-stone-200/80 shadow-inner">
-              
-              {/* Display custom uploaded archival photo, or default vector placeholder illustration */}
-              {archivalPhoto ? (
-                <div className="aspect-[4/3] bg-stone-900 rounded-md overflow-hidden relative group">
-                  <img 
-                    src={archivalPhoto} 
-                    alt="Marché du Fermier 1991"
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <button
-                      onClick={handleClearPhoto}
-                      className="px-3 py-1.5 bg-rose-600 text-white rounded text-[10px] uppercase font-black tracking-wider hover:bg-rose-700 transition"
-                    >
-                      {language === 'fr' ? "Enlever / Remplacer" : "Remove / Replace"}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="aspect-[4/3] border-2 border-dashed border-stone-300 rounded-md flex flex-col items-center justify-center p-6 text-center space-y-3 bg-stone-50">
-                  <Upload className="w-10 h-10 text-stone-400 animate-pulse" />
-                  <div className="space-y-1">
-                    <p className="text-xs font-bold text-stone-700">
-                      {language === 'fr' ? "Faites glisser ou téléversez votre photo d'époque" : "Drag or Upload your 1991 historic photo"}
-                    </p>
-                    <p className="text-[10px] text-stone-400 max-w-[280px] mx-auto leading-normal">
-                      {language === 'fr' 
-                        ? "Sélectionnez l'image téléchargée de 1991. Elle se fixera définitivement ici et ne s'effacera jamais."
-                        : "Choose your downloaded 1991 vintage picture. It will store permanently in your browser and never be lost."}
-                    </p>
-                  </div>
-                  <label className="cursor-pointer px-3 py-1.5 border border-stone-300 rounded bg-white text-[10px] font-bold text-stone-700 hover:bg-stone-100">
-                    {language === 'fr' ? "Choisir Fichier Photo" : "Choose Photo File"}
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      className="hidden" 
-                      onChange={handlePhotoUpload} 
-                    />
-                  </label>
-                </div>
-              )}
-
-              {/* Classic Polaroid hand-drawn styled monospace label */}
-              <div className="text-center">
-                <span className="font-mono text-xs font-bold text-stone-600 uppercase tracking-widest">
-                  📸 MARCHÉ DU FERMIER — CUEILLETTE D'AUTOMNE 1991
-                </span>
-              </div>
-            </div>
-            
-            {/* Vintage thumbtack badge */}
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-rose-600 border border-rose-800 shadow shadow-rose-950/40" />
-          </div>
-
-          <div className="bg-stone-50 border border-stone-200 p-5 rounded-2xl space-y-4">
-            <span className="text-[10px] font-black tracking-widest text-[#dc2626] uppercase">
-              {language === 'fr' ? "🤔 Questions Historiques" : "🤔 Heritage Inquiry"}
-            </span>
-            <p className="text-stone-850 text-xs sm:text-sm font-semibold leading-relaxed">
-              {language === 'fr' 
-                ? "« Le Marché du fermier photographié en 1991. Quelqu'un sait-il où il était situé ? S'agit-il du même emplacement qu'aujourd'hui ? Est-ce que les deux personnes présentes sur la photo sont les propriétaires de ce marché ? 🥬 »"
-                : "« The Farmer's Market photographed back in 1991. Does anyone know where it was located? Is it the same location as today? Are the two people pictured on the photo the original owners of this market? 🥬 »"}
-            </p>
-          </div>
-        </div>
-
-        {/* Right Column: Community Discussion Board */}
-        <div className="lg:col-span-6 space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 flex items-center gap-1.5">
-              <MessageSquare className="w-4 h-4 text-brand-green-600" />
-              {language === 'fr' ? "Discussion Communautaire active" : "Active Community Forum Thread"}
-            </span>
-            <h4 className="font-display font-extrabold text-xl text-stone-950 tracking-tight">
-              {language === 'fr' ? "Mémoires de la Coopérative" : "Cooperative Memories & Legends"}
-            </h4>
-          </div>
-
-          {/* Active community comments list */}
-          <div className="space-y-4 max-h-[340px] overflow-y-auto pr-2 border-l border-stone-200 pl-4 py-1">
-            {comments.map((comm) => (
-              <div key={comm.id} className="space-y-1 bg-white p-3.5 rounded-xl border border-stone-150 shadow-xs">
-                <div className="flex justify-between items-center text-[11px]">
-                  <span className="font-bold text-stone-900">{comm.author}</span>
-                  <span className="font-mono text-stone-400 font-light">{comm.date}</span>
-                </div>
-                <p className="text-stone-600 text-xs leading-relaxed font-light">
-                  {comm.text}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* New memory submission form */}
-          <form onSubmit={handleAddComment} className="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3.5">
-            <span className="text-[10px] font-bold text-stone-500 uppercase block">
-              {language === 'fr' ? "Ajouter un témoignage ou éclaircir le mystère :" : "Contribute an anecdote or solve the mystery:"}
-            </span>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input 
-                type="text" 
-                placeholder={language === 'fr' ? "Votre Nom (ou Ville)" : "Your Name (or City)"}
-                value={newCommentName}
-                onChange={(e) => setNewCommentName(e.target.value)}
-                required
-                className="w-full px-3 py-1.5 bg-white border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-brand-green-700"
-              />
-              <button 
-                type="submit"
-                className="w-full bg-brand-green-700 text-white rounded-lg text-xs font-bold font-display uppercase tracking-wider hover:bg-brand-green-800 transition py-1.5 flex items-center justify-center gap-1.5"
-              >
-                <Send className="w-3.5 h-3.5" />
-                {language === 'fr' ? "Publier de mémoire d'ici" : "Publish to the board"}
-              </button>
-            </div>
-
-            <textarea 
-              rows={2}
-              placeholder={language === 'fr' ? "Ex: Mes parents m'y amenaient... Les propriétaires d'alors étaient..." : "E.g., My family went here... The owners back then were..."}
-              value={newCommentText}
-              onChange={(e) => setNewCommentText(e.target.value)}
-              required
-              className="w-full p-3 bg-white border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-brand-green-700 resize-none"
+      {/* 2. Cinematic History Slideshow */}
+      <div className="relative w-full h-[500px] md:h-[600px] rounded-3xl overflow-hidden group shadow-2xl">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+            className="absolute inset-0"
+          >
+            {/* Background Image */}
+            <img 
+              src={historySlides[currentSlide].image} 
+              alt="History"
+              className="absolute inset-0 w-full h-full object-cover"
             />
-          </form>
-        </div>
+            {/* Cinematic Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-900/40 to-transparent"></div>
+            
+            {/* Text Content */}
+            <div className="absolute inset-x-0 bottom-0 p-8 sm:p-12 md:p-16 flex flex-col items-center text-center">
+              <motion.h4 
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.8 }}
+                className="font-display font-extrabold text-3xl sm:text-5xl text-white mb-4 tracking-tight drop-shadow-md"
+              >
+                {language === 'fr' ? historySlides[currentSlide].titleFr : historySlides[currentSlide].titleEn}
+              </motion.h4>
+              
+              <motion.p 
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.5, duration: 0.8 }}
+                className="text-stone-200 text-sm sm:text-lg max-w-2xl leading-relaxed drop-shadow"
+              >
+                {language === 'fr' ? historySlides[currentSlide].textFr : historySlides[currentSlide].textEn}
+              </motion.p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
+        {/* Navigation Arrows */}
+        <button 
+          onClick={prevSlide}
+          className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white opacity-0 group-hover:opacity-100 transition-all"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button 
+          onClick={nextSlide}
+          className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white opacity-0 group-hover:opacity-100 transition-all"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+
+        {/* Slide Indicators */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
+          {historySlides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlide(idx)}
+              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                currentSlide === idx ? 'bg-brand-green-500 w-8' : 'bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* 4. Social Media Links */}
+      {/* 3. Social Media Links */}
       <div className="space-y-6 pt-8 border-t border-stone-200">
         <div>
           <h4 className="font-display font-extrabold text-2xl tracking-tight text-stone-900">

@@ -4,8 +4,8 @@ import { translations } from '../utils/translations';
 import Logo from './Logo';
 
 interface HeaderProps {
-  activeTab: 'shop' | 'about' | 'portal';
-  setActiveTab: (tab: 'shop' | 'about' | 'portal') => void;
+  activeTab: 'shop' | 'about' | 'portal' | 'recipes' | 'calendar';
+  setActiveTab: (tab: 'shop' | 'about' | 'portal' | 'recipes' | 'calendar') => void;
   cartCount: number;
   onCartToggle: () => void;
   currentStoreStatus: string;
@@ -31,7 +31,7 @@ export default function Header({
         <div className="flex items-center justify-between h-20">
           
           {/* Logo & Brand Identity */}
-          <div className="flex items-center space-x-3.5 cursor-pointer select-none group" onClick={() => setActiveTab('shop')}>
+          <div className="flex items-center space-x-3.5 cursor-pointer select-none group" onClick={() => setActiveTab('recipes')}>
             <Logo size={46} className="text-stone-900 group-hover:scale-105 transition-transform duration-300" />
             <div>
               <h1 className="font-display font-bold text-xl tracking-tight text-stone-900 flex items-center gap-1.5">
@@ -67,6 +67,28 @@ export default function Header({
               }`}
             >
               {t.aboutTab}
+            </button>
+            <button
+              id="nav-btn-recipes"
+              onClick={() => setActiveTab('recipes')}
+              className={`px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${
+                activeTab === 'recipes'
+                  ? 'bg-brand-green-50 text-brand-green-700'
+                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100/50'
+              }`}
+            >
+              {t.recipesTab}
+            </button>
+            <button
+              id="nav-btn-calendar"
+              onClick={() => setActiveTab('calendar')}
+              className={`px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${
+                activeTab === 'calendar'
+                  ? 'bg-brand-green-50 text-brand-green-700'
+                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100/50'
+              }`}
+            >
+              {t.calendarTab}
             </button>
             <button
               id="nav-btn-portal"
@@ -164,6 +186,24 @@ export default function Header({
               className="block w-full text-left px-4 py-3 rounded-lg font-medium text-base text-stone-700 hover:bg-brand-green-50 hover:text-brand-green-700"
             >
               {t.aboutTab}
+            </button>
+            <button
+              onClick={() => {
+                setActiveTab('recipes');
+                setMobileMenuOpen(false);
+              }}
+              className="block w-full text-left px-4 py-3 rounded-lg font-medium text-base text-stone-700 hover:bg-brand-green-50 hover:text-brand-green-700"
+            >
+              {t.recipesTab}
+            </button>
+            <button
+              onClick={() => {
+                setActiveTab('calendar');
+                setMobileMenuOpen(false);
+              }}
+              className="block w-full text-left px-4 py-3 rounded-lg font-medium text-base text-stone-700 hover:bg-brand-green-50 hover:text-brand-green-700"
+            >
+              {t.calendarTab}
             </button>
             <button
               onClick={() => {

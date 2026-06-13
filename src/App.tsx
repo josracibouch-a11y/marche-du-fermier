@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Product, Order, Employee, ShiftLog, AdminSettings, ClientProfile, CartItem } from './types';
+import { Product, Order, Employee, ShiftLog, AdminSettings, ClientProfile, CartItem, Recipe } from './types';
 import { getDB, fetchFromFirebase } from './utils/db';
 
 // Individual layouts
@@ -11,9 +11,11 @@ import Portal from './components/Portal';
 import About from './components/About';
 import Footer from './components/Footer';
 import POS from './components/POS';
+import Recipes from './components/Recipes';
+import Calendar from './components/Calendar';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'shop' | 'about' | 'portal'>('shop');
+  const [activeTab, setActiveTab] = useState<'shop' | 'about' | 'portal' | 'recipes' | 'calendar'>('shop');
   const [language, setLanguage] = useState<'fr' | 'en'>('fr');
   const [isSusieLoggedIn, setIsSusieLoggedIn] = useState(false);
   
@@ -71,6 +73,7 @@ export default function App() {
     loyaltyPoints: 0,
     orders: []
   });
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
 
   // Client shopping cart states
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -196,6 +199,41 @@ export default function App() {
                 language={language}
                 onAdminLoginChange={setIsSusieLoggedIn}
               />
+            </motion.div>
+          )}
+
+          {/* TAB 4: RECIPES */}
+          {!isSusieLoggedIn && activeTab === 'recipes' && (
+            <motion.div
+              key="recipes-tab"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <Recipes
+                products={products}
+                recipes={recipes}
+                setRecipes={setRecipes}
+                client={client}
+                isClientLoggedIn={client.name !== ''}
+                cart={cart}
+                setCart={setCart}
+                language={language}
+              />
+            </motion.div>
+          )}
+
+          {/* TAB 5: CALENDAR */}
+          {!isSusieLoggedIn && activeTab === 'calendar' && (
+            <motion.div
+              key="calendar-tab"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <Calendar language={language} />
             </motion.div>
           )}
 

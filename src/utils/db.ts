@@ -499,3 +499,4 @@ export const resetToDefaults = () => {
   localStorage.clear();
   window.location.reload();
 };
+export const saveRecipes = (r: any[]) => localStorage.setItem(recipes, JSON.stringify(r));
