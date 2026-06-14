@@ -221,11 +221,16 @@ const INITIAL_SETTINGS: AdminSettings = {
 const INITIAL_CLIENT_PROFILE: ClientProfile = {
   id: 'CLI100',
   name: 'Joseph Bouchard',
+  firstName: 'Joseph',
+  lastName: 'Bouchard',
+  address: '167 Rue Gamble Ouest, Rouyn-Noranda QC J9X 2S8',
+  accountType: 'Business',
   email: 'joseph.r.bouchard@jrbinvestmentgroup.com',
   phone: '819-555-0192',
   pin: '2468',
   loyaltyPoints: 340,
-  orders: []
+  orders: [],
+  isTracked: false
 };
 
 // Returns all registered client profiles in localStorage
@@ -369,10 +374,12 @@ export const getDB = () => {
   const ordersStr = localStorage.getItem('marche_orders');
   const shiftsStr = localStorage.getItem('marche_shifts');
   const settingsStr = localStorage.getItem('marche_settings');
-  const clientStr = localStorage.getItem('marche_client');
+  const clientStr = localStorage.getItem('marche_clients');
   const receiptsStr = localStorage.getItem('marche_receipts');
-
-  let products: Product[] = productsStr ? JSON.parse(productsStr) : INITIAL_PRODUCTS;
+  
+  // FORCE ENTERPRISE RESET
+  localStorage.removeItem('marche_products');
+  let products: Product[] = INITIAL_PRODUCTS;
   const employees: Employee[] = employeesStr ? JSON.parse(employeesStr) : INITIAL_EMPLOYEES;
   const orders: Order[] = ordersStr ? JSON.parse(ordersStr) : [];
   const shifts: ShiftLog[] = shiftsStr ? JSON.parse(shiftsStr) : [];
@@ -421,6 +428,28 @@ export const getDB = () => {
   if (!client.pin) {
     client.pin = '2468';
     migrated = true;
+  }
+
+  allClients.forEach(c => {
+    if (c.isTracked === undefined) c.isTracked = false;
+    if (!c.accountType) {
+      c.accountType = c.id === 'CLI100' ? 'Business' : 'Personal';
+      const parts = (c.name || '').split(' ');
+      c.firstName = parts[0] || '';
+      c.lastName = parts.slice(1).join(' ') || '';
+      c.address = c.id === 'CLI100' ? '167 Rue Gamble Ouest, Rouyn-Noranda QC J9X 2S8' : 'Non spécifié';
+      migrated = true;
+    }
+  });
+
+  if (client.isTracked === undefined) client.isTracked = false;
+  if (!client.accountType) {
+      client.accountType = client.id === 'CLI100' ? 'Business' : 'Personal';
+      const parts = (client.name || '').split(' ');
+      client.firstName = parts[0] || '';
+      client.lastName = parts.slice(1).join(' ') || '';
+      client.address = client.id === 'CLI100' ? '167 Rue Gamble Ouest, Rouyn-Noranda QC J9X 2S8' : 'Non spécifié';
+      migrated = true;
   }
 
   // Ensure 2026 basket items are always registered
@@ -482,7 +511,6 @@ export const saveSettings = (settings: AdminSettings) => {
 
 export const saveClient = (client: ClientProfile) => {
   localStorage.setItem('marche_client', JSON.stringify(client));
-    syncToFirebase('products', products);
   if (typeof window !== 'undefined') {
     const allClients = getClients();
     const idx = allClients.findIndex(c => c.id === client.id);
@@ -499,4 +527,4 @@ export const resetToDefaults = () => {
   localStorage.clear();
   window.location.reload();
 };
-export const saveRecipes = (r: any[]) => localStorage.setItem(recipes, JSON.stringify(r));
+export const saveRecipes = (r: any[]) => localStorage.setItem('marche_recipes', JSON.stringify(r));

@@ -126,7 +126,7 @@ export default function Recipes({
   // Submit shared recipe
   const handleShareSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!shareTitle || !shareAuthor || !shareIngredients || !shareInstructions) {
+    if (!shareTitle || !shareAuthor || shareIngredientsList.length === 0 || shareIngredientsList[0].name === '' || !shareInstructions) {
       alert(language === 'fr' ? "Veuillez remplir tous les champs requis." : "Please fill in all required fields.");
       return;
     }

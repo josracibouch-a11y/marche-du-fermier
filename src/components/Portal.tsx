@@ -2104,9 +2104,10 @@ export default function Portal({
                       Ajouter au tableau d'Étalage
                     </button>
                   </form>
-                </div>
-
               </div>
+                    }
+                  />
+                </div>
               )}
 
               {susieActiveTab === 'clients' && (

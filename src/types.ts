@@ -6,6 +6,14 @@ export interface PriceHistoryEntry {
   source: string; // e.g. "Reçu #REC-001" or "Mise à jour manuelle"
 }
 
+export interface ProductSupplier {
+  id: string;
+  name: string; // e.g. "Bleuetière Macamic"
+  contactEmail?: string;
+  contactPhone?: string;
+  unitCost: number; // Wholesale unit cost
+}
+
 export interface Product {
   id: string;
   nameEn: string;
@@ -22,6 +30,19 @@ export interface Product {
   featured: boolean;
   costPrice?: number; // True wholesale buying price
   priceHistory?: PriceHistoryEntry[];
+  suppliers?: ProductSupplier[];
+  isBundle?: boolean;
+  bundleItems?: { productId: string; quantity: number }[];
+}
+
+export interface ClientRequest {
+  id: string;
+  clientId: string;
+  clientName: string;
+  date: string;
+  subject: string;
+  message: string;
+  status: 'pending' | 'approved' | 'denied';
 }
 
 export interface CartItem {
@@ -32,11 +53,16 @@ export interface CartItem {
 export interface ClientProfile {
   id: string;
   name: string;
+  firstName?: string;
+  lastName?: string;
+  address?: string;
+  accountType?: 'Business' | 'Personal';
   email: string;
   phone: string;
   pin: string; // Dynamic client login PIN
   loyaltyPoints: number;
   orders: Order[];
+  isTracked?: boolean;
 }
 
 export interface Order {
@@ -98,4 +124,26 @@ export interface Receipt {
   totalCost: number;
   status: 'scanned' | 'approved';
   notes?: string;
+}
+
+export interface RecipeIngredient {
+  name: string;
+  amount: string;
+  unit: string;
+}
+
+export interface Recipe {
+  id: string;
+  title: string;
+  author: string;
+  category: string;
+  prepTime: number;
+  cookTime: number;
+  servings: number;
+  ingredients: string[];
+  instructions: string[];
+  linkedProductIds: string[];
+  likes: number;
+  imageUrl: string;
+  createdAt: string;
 }

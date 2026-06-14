@@ -8,6 +8,10 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Shop from './components/Shop';
 import Portal from './components/Portal';
+import ClientPortal from './components/ClientPortal';
+import EmployeePortal from './components/EmployeePortal';
+import SusiePortal from './components/SusiePortal';
+import PortalSelector from './components/PortalSelector';
 import About from './components/About';
 import Footer from './components/Footer';
 import POS from './components/POS';
@@ -182,23 +186,75 @@ export default function App() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.4 }}
             >
-              <Portal
-                products={products}
-                setProducts={setProducts}
-                orders={orders}
-                setOrders={setOrders}
-                employees={employees}
-                setEmployees={setEmployees}
-                shifts={shifts}
-                setShifts={setShifts}
-                settings={settings}
-                setSettings={setSettings}
-                client={client}
-                setClient={setClient}
-                discountMultiplier={settings.discountMultiplier}
-                language={language}
-                onAdminLoginChange={setIsSusieLoggedIn}
-              />
+                            {currentPath.toLowerCase().includes('/client') ? (
+                <ClientPortal
+                  products={products}
+                  setProducts={setProducts}
+                  orders={orders}
+                  setOrders={setOrders}
+                  employees={employees}
+                  setEmployees={setEmployees}
+                  shifts={shifts}
+                  setShifts={setShifts}
+                  settings={settings}
+                  setSettings={setSettings}
+                  client={client}
+                  setClient={setClient}
+                  discountMultiplier={settings.discountMultiplier}
+                  language={language}
+                />
+              ) : currentPath.toLowerCase().includes('/employee') ? (
+                <EmployeePortal
+                  products={products}
+                  setProducts={setProducts}
+                  orders={orders}
+                  setOrders={setOrders}
+                  employees={employees}
+                  setEmployees={setEmployees}
+                  shifts={shifts}
+                  setShifts={setShifts}
+                  settings={settings}
+                  setSettings={setSettings}
+                  client={client}
+                  setClient={setClient}
+                  discountMultiplier={settings.discountMultiplier}
+                  language={language}
+                />
+              ) : currentPath.toLowerCase().includes('/susie') ? (
+                <SusiePortal
+                  products={products}
+                  setProducts={setProducts}
+                  orders={orders}
+                  setOrders={setOrders}
+                  employees={employees}
+                  setEmployees={setEmployees}
+                  shifts={shifts}
+                  setShifts={setShifts}
+                  settings={settings}
+                  setSettings={setSettings}
+                  client={client}
+                  setClient={setClient}
+                  discountMultiplier={settings.discountMultiplier}
+                  language={language}
+                />
+              ) : (
+                <PortalSelector
+                  products={products}
+                  setProducts={setProducts}
+                  orders={orders}
+                  setOrders={setOrders}
+                  employees={employees}
+                  setEmployees={setEmployees}
+                  shifts={shifts}
+                  setShifts={setShifts}
+                  settings={settings}
+                  setSettings={setSettings}
+                  client={client}
+                  setClient={setClient}
+                  discountMultiplier={settings.discountMultiplier}
+                  language={language}
+                />
+              )}
             </motion.div>
           )}
 
